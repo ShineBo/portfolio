@@ -12,13 +12,13 @@ import { Button } from "@/components/ui/button"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Shine Bo Bo, a Computer Science graduate and third-year Digital Engineering student with software, hardware, international, and leadership experience.",
+    "Learn about Shine Bo Bo, a Computer Science graduate and Digital Engineering student focused on software engineering, with project, hardware, international, and leadership experience.",
 }
 
 const profileCards = [
   {
     title: "Software with human context",
-    description: "Computer Science taught me how software works; a liberal-arts education taught me to consider the people, ethics, and society around it.",
+    description: "Computer Science and software engineering study help me understand how systems work; liberal arts keeps people, ethics, and context part of the decision.",
     icon: Braces,
   },
   {
@@ -28,18 +28,18 @@ const profileCards = [
   },
   {
     title: "Leadership across cultures",
-    description: "Student leadership and international programs have strengthened how I listen, collaborate, and think about sustainability, inclusion, culture, and community wellbeing.",
+    description: "Student leadership and international programs have strengthened how I listen, collaborate, adapt, and take responsibility across cultures.",
     icon: Users,
   },
 ]
 
 const focusAreas = [
-  "Crafting accessible, responsive products with React, Next.js, and TypeScript",
-  "Building full-stack systems with clear APIs, sensible data models, and maintainable code",
-  "Deepening networks, cybersecurity, cryptography, IoT, and connected-system foundations",
-  "Applying practical PC-hardware and equipment-resale experience to troubleshooting and real customer needs",
-  "Communicating technical work through documentation, presentations, and cross-cultural teamwork",
-  "Exploring how people-centred technology and small collaborative actions can support sustainability, inclusion, culture, and community wellbeing",
+  "Understanding user and stakeholder needs before deciding what to build",
+  "Building maintainable full-stack systems with accessible interfaces, clear APIs, and sensible data models",
+  "Strengthening testing, debugging, documentation, and software-quality habits",
+  "Using AI-assisted development responsibly, with personal review and automated checks",
+  "Deepening broader Digital Engineering foundations across networks, security, IoT, and connected systems",
+  "Communicating technical work through active listening, documentation, presentations, and cross-cultural teamwork",
 ]
 
 export default function AboutPage() {
@@ -48,7 +48,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About me"
         title="A software builder shaped by systems, people, and practice."
-        description="I bring together Computer Science, Digital Engineering, liberal-arts perspective, hands-on PC hardware, and international student leadership—and I am ready to grow inside a real product or engineering team."
+        description="I bring together Computer Science, a Software Engineering focus within Digital Engineering, liberal-arts perspective, hands-on hardware, and international student leadership—and I am ready to grow inside a real product or engineering team."
       />
 
       <SectionContainer>
@@ -73,11 +73,11 @@ export default function AboutPage() {
             <SectionHeading
               eyebrow="My story"
               title="I like understanding how the pieces—and people—connect."
-              description="I graduated in Computer Science from the Myanmar Institute of Theology’s Liberal Arts Program and now study Digital Engineering at Prince of Songkla University, Phuket Campus. That path lets me think about both the interface someone touches and the code, data, network, or hardware working underneath it."
+              description="I graduated in Computer Science from the Myanmar Institute of Theology’s Liberal Arts Program and now study Digital Engineering at Prince of Songkla University, Phuket Campus. My software engineering direction builds on earlier software study while Digital Engineering expands how I think about systems, networks, hardware, and real-world constraints."
             />
             <Reveal delay={0.08}>
               <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-                I learn by building and by taking responsibility. Software projects have taught me to debug and iterate; freelance PC and camera-equipment work taught me to listen to customer needs; research taught me to evaluate evidence; and leadership and international workshops taught me to work across cultures. Together with community, gender-equality, and youth mental-health activities, those experiences shaped my interest in people-centred technology and small, practical contributions to positive local impact. I am early in my career, honest about what I am still learning, and serious about doing useful work well.
+                I learn by building and by taking responsibility. Software projects have taught me to debug and iterate; freelance PC and camera-equipment work taught me to listen to customer needs; research taught me to evaluate evidence; and leadership and international programs taught me to work across cultures. Together with community, gender-equality, and youth mental-health activities, those experiences shaped my interest in people-centred technology and small, practical contributions to positive local impact. I am early in my career, honest about what I am still learning, and serious about doing useful work well.
               </p>
               <Button asChild className="mt-8">
                 <Link href="/projects">
@@ -107,7 +107,7 @@ export default function AboutPage() {
       <SectionContainer className="border-t border-border/50">
         <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <SectionHeading
-            eyebrow="Current focus"
+            eyebrow="Software engineering direction"
             title="Growing toward real product responsibility."
             description="These are the areas I am deliberately strengthening through coursework, projects, customer experience, leadership, and collaboration."
           />
@@ -123,7 +123,7 @@ export default function AboutPage() {
             </div>
             <div className="mt-7 flex items-center gap-3 rounded-2xl bg-secondary/75 p-4 text-sm text-secondary-foreground">
               <Target className="size-5 shrink-0 text-primary" />
-              <p><strong>Next goal:</strong> contribute to a team where I can ship real work, support users, and keep learning from experienced engineers.</p>
+              <p><strong>Next goal:</strong> contribute to a software or digital product team where I can ship reviewed work, support users, and keep learning from experienced engineers.</p>
             </div>
           </Reveal>
         </div>

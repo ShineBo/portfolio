@@ -36,16 +36,17 @@ export function HeroSection() {
               Software · Systems · Engineering
             </p>
             <h1 className="max-w-4xl text-[clamp(3rem,8vw,6.6rem)] leading-[0.95] font-bold tracking-[-0.065em]">
-              I build digital ideas into{" "}
-              <span className="text-primary">useful systems.</span>
+              I build useful software and{" "}
+              <span className="text-primary">practical digital systems.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.12}>
             <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               I&apos;m <strong className="font-semibold text-foreground">Shine Bo Bo</strong>,
-              a Computer Science graduate and third-year Digital Engineering student creating
-              thoughtful software, intelligent applications, connected prototypes, and practical systems.
+              a Computer Science graduate and third-year Digital Engineering student focused on
+              software engineering. I bring project experience across full-stack development, AI/ML,
+              connected systems, and practical hardware, supported by cross-cultural teamwork and leadership.
             </p>
           </Reveal>
 
@@ -92,7 +93,7 @@ export function HeroSection() {
               <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3 text-white">
                 <div>
                   <p className="text-lg font-bold tracking-tight">Shine Bo Bo</p>
-                  <p className="text-xs text-white/75">Developer & engineering student</p>
+                  <p className="text-xs text-white/75">Software &amp; digital engineering student</p>
                 </div>
                 <span className="grid size-10 place-items-center rounded-full bg-white/15 backdrop-blur">
                   <Sparkles className="size-4" />
@@ -107,7 +108,7 @@ export function HeroSection() {
             </span>
             <div>
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Currently</p>
-              <p className="text-sm font-semibold">Learning, leading & building</p>
+              <p className="text-sm font-semibold">Software engineering · digital systems</p>
             </div>
           </div>
         </Reveal>

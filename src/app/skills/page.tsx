@@ -33,7 +33,7 @@ import {
 export const metadata: Metadata = {
   title: "Skills",
   description:
-    "A project-backed view of the technical tools, collaboration strengths, and current learning areas of Shine Bo Bo.",
+    "A project-backed view of Shine Bo Bo's technical exposure, software engineering direction, current learning goals, and evidence-based collaboration strengths.",
 }
 
 const categoryIcons = [
@@ -72,8 +72,8 @@ export default function SkillsPage() {
     <>
       <PageHero
         eyebrow="Skills in practice"
-        title="A project-backed toolkit, still growing."
-        description="These are tools and concepts I have used in coursework, personal builds, team projects, and practical PC and customer work. They show evidence of exposure—not professional mastery—and I am continuing to deepen them through practice."
+        title="A project-backed toolkit with a software engineering direction."
+        description="These are tools and concepts I have used in coursework, personal builds, team projects, research, and practical hardware or customer work. They show evidence of exposure—not professional mastery—and I am continuing to deepen them through practice."
       >
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-4 py-2 text-sm font-medium text-foreground">
           <BookOpen className="size-4 text-primary" />
@@ -199,8 +199,8 @@ export default function SkillsPage() {
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <SectionHeading
             eyebrow="How I work"
-            title="People skills with real context."
-            description="These strengths have developed through group projects, presentations, volunteering, customer-facing work, and academic research."
+            title="People skills are part of the engineering work."
+            description="These strengths are supported by leadership, customer conversations, group projects, research, presentations, volunteering, and cross-cultural collaboration—not unsupported personality labels."
           />
 
           <div className="divide-y divide-border/70 border-y border-border/70">
@@ -228,9 +228,9 @@ export default function SkillsPage() {
       <SectionContainer className="border-t border-border/50">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Currently improving"
-            title="Learning goals in progress."
-            description="These are active areas of study and experimentation—not areas where I claim deep expertise yet."
+            eyebrow="Learning goals in progress"
+            title="Building depth without losing useful breadth."
+            description="These goals keep software engineering at the centre while continuing the wider systems perspective of Digital Engineering. They describe areas I am actively strengthening—not completed expertise."
           />
           <Reveal delay={0.08}>
             <div className="flex max-w-md items-start gap-3 rounded-2xl border border-primary/20 bg-primary/8 p-4 text-sm leading-6 text-muted-foreground">

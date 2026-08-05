@@ -85,14 +85,14 @@ export const education: Education[] = [
     school: "Prince of Songkla University, Phuket Campus",
     faculty: "College of Computing",
     location: "Phuket, Thailand",
-    status: "3rd year · currently studying",
+    status: "3rd year · Software Engineering focus",
     period: "2024 – Present",
     gpa: "4.00/4.00",
     description:
-      "A 120-credit, project- and real-case-based engineering program connecting software, automation, connected systems, and cybersecurity. I am building breadth across the program while developing deeper practical interests in software engineering, networks and security, and intelligent objects.",
+      "A 120-credit, project- and real-case-based engineering program connecting software, automation, connected systems, and cybersecurity. My Year 3 Software Engineering focus builds on earlier Computer Science and software study while the wider program keeps a broader systems perspective.",
     highlights: [
-      "Module- and project-based learning grounded in practical engineering scenarios",
-      "Study across software, networks and security, computer architecture, electronics, and IoT",
+      "Software engineering focus across problem analysis, system design, implementation quality, and collaborative delivery",
+      "Project-based study across software, networks, security, computer architecture, electronics, and IoT",
       "International collaboration, English-language presentations, and student leadership",
     ],
     courseworkLabel: "Relevant study and project areas",
@@ -105,7 +105,6 @@ export const education: Education[] = [
           "Design Thinking and UI/UX",
           "Software Engineering",
           "Project Management and Quality Assurance",
-          "Business Process Design and Innovation",
         ],
       },
       {
@@ -113,7 +112,6 @@ export const education: Education[] = [
         items: [
           "Computer Architecture and Operating Systems",
           "Electronics and Internet of Things",
-          "Intelligent Objects",
           "Digital Engineering project work",
         ],
       },

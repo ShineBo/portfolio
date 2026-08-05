@@ -9,19 +9,6 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    role: "President",
-    organization: "PSU Phuket International Student Club",
-    type: "Student Leadership",
-    period: "Current",
-    description:
-      "Lead an intercultural student community at Prince of Songkla University, helping international students connect, participate, and feel represented in campus life.",
-    highlights: [
-      "Coordinate club activities with students and university stakeholders",
-      "Represent international-student perspectives and encourage inclusive participation",
-      "Build cross-cultural communication, planning, and team-leadership experience",
-    ],
-  },
-  {
     role: "Research Intern — Flower Classification",
     organization: "Myanmar Institute of Theology · Liberal Arts Program",
     type: "Academic Research Internship",
@@ -29,9 +16,9 @@ export const experiences: Experience[] = [
     description:
       "Completed a supervised machine-learning project covering image-data preparation, transfer-learning model development, evaluation, documentation, and a small interface for testing predictions.",
     highlights: [
-      "Prepared and organized image data across five flower categories",
-      "Trained and evaluated a MobileNetV2 transfer-learning workflow",
-      "Documented results and built a Streamlit interface for prediction testing",
+      "Prepared and organized image data across five flower categories using a repeatable workflow",
+      "Trained, evaluated, and compared a MobileNetV2 transfer-learning workflow",
+      "Documented results and built a Streamlit interface to validate predictions with test inputs",
     ],
   },
   {
@@ -42,9 +29,9 @@ export const experiences: Experience[] = [
     description:
       "Combined two concurrent responsibilities: supporting daily family-business operations and independently buying, building, and reselling PCs alongside cameras and lenses.",
     highlights: [
-      "Assisted with customer service, buying and selling, deliveries, cash handling, expense tracking, order coordination, and price negotiation",
-      "Independently sourced and resold PCs, components, cameras, and lenses while assessing customer needs, budgets, product condition, and compatibility where applicable",
-      "Built custom PCs, performed setup, diagnostics, and troubleshooting, and managed delivery and basic after-sales support",
+      "Listened to customer needs, clarified budgets and constraints, and coordinated orders, deliveries, prices, cash handling, and expense tracking",
+      "Independently sourced and resold PCs, components, cameras, and lenses while evaluating product condition, suitability, and compatibility where applicable",
+      "Built and tested custom PCs, diagnosed faults systematically, communicated trade-offs, and followed through with delivery and basic after-sales support",
     ],
   },
   {
@@ -55,9 +42,9 @@ export const experiences: Experience[] = [
     description:
       "Supported youth-led events connected to the UN Sustainable Development Goals through logistics, delegate servicing, coordination, and on-site problem-solving.",
     highlights: [
-      "Helped plan and deliver participant-facing event operations",
-      "Supported delegates before and during activities to create smoother experiences",
-      "Collaborated across functions and adapted when on-site needs changed",
+      "Helped plan and deliver participant-facing operations with clear hand-offs across functions",
+      "Listened to delegate needs and communicated updates before and during activities",
+      "Adapted priorities when on-site requirements changed while supporting the wider team",
     ],
   },
 ]

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, BrainCircuit, Code2, Cpu, Layers3 } from "lucide-react"
+import { ArrowUpRight, BrainCircuit, Code2, Cpu, Layers3, MessagesSquare } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { SectionContainer } from "@/components/shared/section-container"
@@ -8,31 +8,38 @@ import { SectionHeading } from "@/components/shared/section-heading"
 const capabilities = [
   {
     number: "01",
-    title: "Web interface practice",
-    description: "Used component-based UI, responsive layouts, and TypeScript across personal, coursework, and team builds.",
-    tools: "React · Next.js · TypeScript",
-    icon: Code2,
-  },
-  {
-    number: "02",
-    title: "APIs & data",
-    description: "Practised connecting interfaces, APIs, authentication, and databases in full-stack and backend projects.",
-    tools: "Node.js · NestJS · SQL",
+    title: "Software engineering practice",
+    description: "Build on prior Computer Science study by understanding needs, structuring maintainable solutions, testing behaviour, and documenting decisions.",
+    tools: "Problem framing · Design · Quality",
     icon: Layers3,
   },
   {
+    number: "02",
+    title: "Full-stack project practice",
+    description: "Used component-based interfaces, APIs, authentication, and databases across personal, coursework, and team builds.",
+    tools: "React · Next.js · Node.js · SQL",
+    icon: Code2,
+  },
+  {
     number: "03",
-    title: "AI & data exploration",
-    description: "Worked through data preparation, model training, evaluation, and small demos in academic projects.",
-    tools: "Python · TensorFlow · Streamlit",
+    title: "Responsible AI-assisted development",
+    description: "Use AI-assisted tools for scoped exploration and implementation, then review the changes and validate them with automated checks and visual testing.",
+    tools: "AI-assisted workflow · Human review · Checks",
     icon: BrainCircuit,
   },
   {
     number: "04",
-    title: "Systems, security & hardware",
-    description: "Combining coursework in networks, security, architecture, and IoT with practical custom-PC building and troubleshooting.",
-    tools: "Networks · IoT · PC hardware",
+    title: "Systems thinking & troubleshooting",
+    description: "Connect software debugging with coursework in systems and practical experience assessing compatibility, diagnosing hardware, and supporting customers.",
+    tools: "Debugging · Trade-offs · Verification",
     icon: Cpu,
+  },
+  {
+    number: "05",
+    title: "Communication & collaborative delivery",
+    description: "Bring active listening, cross-cultural teamwork, adaptability, and follow-through from leadership, customer work, research, and international programs.",
+    tools: "Listen · Coordinate · Follow through",
+    icon: MessagesSquare,
   },
 ]
 
@@ -43,8 +50,8 @@ export function SkillsSection() {
         <div>
           <SectionHeading
             eyebrow="Skills in practice"
-            title="A project-backed toolkit, still growing."
-            description="I learn best by building. These tools come from student projects, personal experiments, and collaborative work—not a claim of professional fluency."
+            title="Technical foundations, software habits, and people skills."
+            description="I learn by building, reviewing, and improving. The evidence comes from student projects, practical responsibilities, and collaborative work—not a claim of professional fluency."
           />
           <Reveal delay={0.08}>
             <Link

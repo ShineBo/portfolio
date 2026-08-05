@@ -209,21 +209,25 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Tools & Workflow",
+    title: "Development Tools & AI-Assisted Workflow",
     description:
-      "Tools I have used for version control, collaboration, local development, API testing, and deployment.",
+      "Tools and review habits I use for version control, local development, API testing, deployment, and responsible AI-assisted implementation.",
     skills: [
       { name: "Git", evidence: "repeated-project-use" },
       { name: "GitHub", evidence: "repeated-project-use" },
       { name: "npm", evidence: "repeated-project-use" },
       { name: "Vercel", evidence: "project-exposure" },
       { name: "Postman", evidence: "project-exposure" },
+      { name: "AI-Assisted Development", evidence: "project-exposure" },
+      { name: "Self-review & Automated Validation", evidence: "project-exposure" },
     ],
     projectExamples: [
       { label: "Portfolio", slug: "portfolio-website" },
       { label: "REMS", slug: "rems-full-stack-system" },
       { label: "Portfolio Builder", slug: "lap-portfolio-builder-platform" },
     ],
+    evidenceNote:
+      "For this portfolio, I use an AI coding agent to support analysis, planning, scoped implementation, and debugging. I review the changes and validate them with type checks, linting, production builds, and visual inspection before accepting the result.",
   },
 ]
 
@@ -249,9 +253,19 @@ export const softSkills: SoftSkill[] = [
       "Applied while diagnosing PC hardware, balancing budgets and compatibility, debugging software, and responding to changing customer needs.",
   },
   {
+    title: "Teamwork & constructive feedback",
+    evidence:
+      "Practised in team software projects, academic research, international workshops, club coordination, and event teams where listening and incorporating feedback improved the outcome.",
+  },
+  {
+    title: "Organization, ownership & follow-through",
+    evidence:
+      "Developed by balancing two degrees, project deadlines, 230 recorded activity hours, customer commitments, and responsibilities that required clear next steps and reliable completion.",
+  },
+  {
     title: "Adaptability & self-directed learning",
     evidence:
-      "Strengthened by moving between web, data, Java, security, hardware, and IoT work while learning new tools as each project required.",
+      "Strengthened by moving between web, data, Java, security, hardware, and IoT work, and by learning new tools or workflows when each project required them.",
   },
   {
     title: "Social awareness & ethical perspective",
@@ -262,27 +276,31 @@ export const softSkills: SoftSkill[] = [
 
 export const learningAreas: LearningArea[] = [
   {
-    title: "Full-stack architecture & system design fundamentals",
-    focus: "Understanding how interfaces, APIs, authentication, data models, and deployment fit together.",
+    title: "Problem understanding & software design",
+    focus: "Improving how I clarify needs, define scope, model system behaviour, divide responsibilities, and explain technical trade-offs before implementation.",
   },
   {
-    title: "Networks, cybersecurity & cryptography fundamentals",
-    focus: "Deepening network concepts, security principles, cryptographic foundations, and safe system configuration through study and practice.",
+    title: "Maintainable full-stack systems",
+    focus: "Strengthening how interfaces, APIs, authentication, data models, deployment, and documentation fit together across an end-to-end application.",
   },
   {
-    title: "Cloud & deployment workflows",
-    focus: "Moving beyond basic deployment toward environments, configuration, monitoring, and cloud fundamentals.",
+    title: "Testing, debugging & software quality",
+    focus: "Developing stronger test planning, automated testing, defect investigation, review, and validation habits so software behaves as intended.",
   },
   {
-    title: "Applied AI workflows",
-    focus: "Deepening data preparation, evaluation, responsible tool use, and practical model integration.",
+    title: "Delivery, deployment & observability",
+    focus: "Moving beyond basic deployment toward clearer environments, configuration, monitoring, release checks, and dependable delivery workflows.",
   },
   {
-    title: "Code quality & technical documentation",
-    focus: "Practising clearer structure, maintainable code, testing habits, and useful project documentation.",
+    title: "Responsible AI-assisted development",
+    focus: "Using AI coding tools to support exploration and iteration while keeping human judgement, self-review, automated checks, and final responsibility central.",
   },
   {
-    title: "Hardware diagnostics & connected systems",
-    focus: "Building from PC assembly and simulation toward stronger diagnostics, sensors, electronics, and hardware–software integration.",
+    title: "Collaborative engineering practice",
+    focus: "Improving task breakdown, version-control discipline, feedback, documentation, technical communication, and reliable follow-through in team settings.",
+  },
+  {
+    title: "Digital Engineering breadth",
+    focus: "Continuing to connect software with networks, security, hardware diagnostics, IoT, and hardware–software integration without presenting those areas as specialist expertise.",
   },
 ]

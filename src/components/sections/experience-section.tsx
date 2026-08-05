@@ -7,15 +7,17 @@ import { SectionHeading } from "@/components/shared/section-heading"
 import { experiences } from "@/data/experience"
 
 export function ExperienceSection() {
-  const selectedExperience = experiences.slice(0, 3)
+  const selectedExperience = experiences
+    .filter((item) => item.type !== "Student Leadership")
+    .slice(0, 3)
 
   return (
     <SectionContainer className="border-t border-border/50">
       <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           eyebrow="Experience"
-          title="Learning through real responsibility."
-          description="Leadership, research, freelance PC hardware, customer work, and volunteering have taught me to communicate clearly, adapt quickly, and follow through."
+          title="Different settings, transferable engineering habits."
+          description="Research, customer work, PC building, resale, and event delivery have strengthened how I clarify needs, compare trade-offs, test, troubleshoot, communicate, and follow through."
         />
         <Link
           href="/experience"

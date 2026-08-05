@@ -93,7 +93,7 @@ export const projects: Project[] = [
     domains: ["frontend"],
     context: "personal",
     relationship: "owner",
-    role: "Design, frontend development, content, and deployment",
+    role: "Product direction, frontend development, content, and deployment",
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
     repositories: [
       {
@@ -105,16 +105,18 @@ export const projects: Project[] = [
     liveDemo: "https://portfolio-shinebobo.vercel.app",
     featuredOrder: 1,
     overview:
-      "I built this portfolio as a central, maintainable record of my work rather than a single static landing page. Its content is stored separately from the interface so project evidence, skill context, and future case-study media can be updated without redesigning every page.",
+      "I built this portfolio as a central, maintainable record of my work rather than a single static landing page. Its content is stored separately from the interface so project evidence, skill context, and future case-study media can be updated without redesigning every page. I also use it to practise responsible AI-assisted development while keeping product decisions, review, validation, and final responsibility with me.",
     contributions: [
       "Designed and implemented the responsive multi-page interface",
       "Created reusable project, skills, education, experience, and activity sections",
       "Added accessible interactions, motion preferences, theming, metadata, and Vercel deployment",
+      "Used AI coding agents for analysis and implementation support, then reviewed diffs and verified changes with linting, TypeScript checks, production builds, and visual inspection",
     ],
     learnings: [
       "Structuring a content-heavy Next.js application",
       "Balancing animation with accessibility and performance",
       "Writing portfolio copy that distinguishes evidence from proficiency claims",
+      "Keeping human judgement, review, testing, and final responsibility central when using AI-assisted tools",
     ],
   },
   {

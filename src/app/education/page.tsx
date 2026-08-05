@@ -11,7 +11,7 @@ import { education } from "@/data/education"
 export const metadata: Metadata = {
   title: "Education",
   description:
-    "Education of Shine Bo Bo across Computer Science, liberal arts, Digital Engineering, networks, security, software, and connected systems.",
+    "Shine Bo Bo's Computer Science and Digital Engineering education across software, systems, networks, security, connected technology, and liberal arts.",
 }
 
 export default function EducationPage() {
@@ -20,7 +20,7 @@ export default function EducationPage() {
       <PageHero
         eyebrow="Education"
         title="Liberal-arts breadth. Computer-science depth. Engineering in practice."
-        description="My academic path began with a human-centred Computer Science education and continues through project-based Digital Engineering—connecting software with networks, security, hardware, IoT, and real-world systems."
+        description="My academic path began with a human-centred Computer Science education and continues through project-based Digital Engineering, where I am developing a stronger software engineering focus while retaining breadth across systems, networks, security, hardware, and IoT."
       />
 
       <SectionContainer>

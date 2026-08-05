@@ -23,7 +23,7 @@ import { activities, activityStats, type Activity } from "@/data/activities"
 export const metadata: Metadata = {
   title: "Activities & Leadership",
   description:
-    "International programs, student leadership, workshops, speaking, creative advocacy, and volunteering by Shine Bo Bo.",
+    "Evidence of Shine Bo Bo's inclusive leadership, cross-cultural collaboration, communication, adaptability, social awareness, and community contribution.",
 }
 
 const activityIcons: Record<string, typeof Globe2> = {
@@ -91,15 +91,17 @@ function ActivityCard({ item, index }: { item: Activity; index: number }) {
 }
 
 export default function ActivitiesPage() {
-  const featuredActivities = activities.filter((item) => item.featured)
+  const featuredActivities = activities
+    .filter((item) => item.featured)
+    .sort((a, b) => Number(b.category === "Student Leadership") - Number(a.category === "Student Leadership"))
   const communityActivities = activities.filter((item) => !item.featured)
 
   return (
     <>
       <PageHero
         eyebrow="Activities & leadership"
-        title="Learning across borders, leading where I am."
-        description="International programs, student leadership, public speaking, creative advocacy, and community work have shaped how I collaborate—and how I show up for people beyond a technical brief."
+        title="Where leadership and people skills become visible."
+        description="As President of the PSU Phuket International Student Club, I listen, represent others, coordinate across stakeholders, include different perspectives, and follow through. International programs and community work extend those skills across cultures and contexts."
       >
         <div className="grid w-full max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-border/70 bg-card/55 backdrop-blur">
           {activityStats.map((stat) => (
@@ -114,8 +116,8 @@ export default function ActivitiesPage() {
       <SectionContainer>
         <SectionHeading
           eyebrow="Key highlights"
-          title="Selected for the room. Ready to contribute."
-          description="These experiences put me in multicultural teams where listening, initiative, and clear communication matter as much as the final presentation."
+          title="Lead with inclusion. Contribute across cultures."
+          description="These experiences show the communication, facilitation, adaptability, empathy, and ownership I would bring to an early-career software team alongside my technical foundation."
         />
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
           {featuredActivities.map((item, index) => (

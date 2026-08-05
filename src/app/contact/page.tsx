@@ -10,7 +10,7 @@ import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Shine Bo Bo about software, full-stack, backend, Digital Engineering, and technology internship or junior opportunities.",
+  description: "Contact Shine Bo Bo about software engineering, full-stack/backend, Digital Engineering, or related internship and junior opportunities.",
 }
 
 const contactMethods = [
@@ -42,8 +42,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Get in touch"
-        title="Ready to learn fast—and contribute thoughtfully."
-        description="I am open to software development, full-stack, backend, Digital Engineering, and practical technology internships or junior opportunities. I also welcome thoughtful collaborations."
+        title="Ready to contribute, take feedback, and keep improving."
+        description="I am open to software engineering, full-stack/backend, and adjacent Digital Engineering internships or suitable junior opportunities. I bring project experience, practical troubleshooting, cross-cultural collaboration, and the humility to learn from an experienced team."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild size="lg">
@@ -136,7 +136,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-xl font-bold tracking-tight">A helpful first message</h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-              Tell me what you are working on, where I might contribute, and any timeline or context that matters. A clear note helps me understand the opportunity and respond thoughtfully.
+              Tell me what your team is building, the early-career role you are considering, and which skills or project evidence matter most. A clear note helps me understand the opportunity and respond thoughtfully.
             </p>
           </div>
         </Reveal>

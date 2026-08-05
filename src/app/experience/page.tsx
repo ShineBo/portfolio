@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, BriefcaseBusiness, Check, Milestone } from "lucide-react"
+import { ArrowUpRight, BriefcaseBusiness, Check, Milestone, Users } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { PageHero } from "@/components/shared/page-hero"
@@ -13,29 +13,58 @@ import { experiences } from "@/data/experience"
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Leadership, research, freelance PC hardware, customer, and AIESEC experience of Shine Bo Bo.",
+    "Research, freelance PC hardware, customer, operations, and AIESEC experience that shows Shine Bo Bo's practical problem-solving, communication, and ownership.",
 }
 
+const transferableStrengths = [
+  "Clarifying needs and constraints",
+  "Systems thinking and trade-offs",
+  "Testing, diagnosis, and evidence",
+  "Stakeholder communication and ownership",
+]
+
 export default function ExperiencePage() {
+  const workExperience = experiences.filter((item) => item.type !== "Student Leadership")
+
   return (
     <>
       <PageHero
         eyebrow="Experience"
         title="Technical curiosity, grounded by responsibility."
-        description="My experience spans student leadership, academic research, hands-on PC hardware, customer-facing work, and youth-led events—each role has strengthened a different part of how I contribute."
+        description="Research, customer work, PC building and resale, family-business operations, and event delivery have strengthened how I understand needs, compare trade-offs, test, troubleshoot, communicate, and follow through."
       >
-        <Button asChild variant="outline">
-          <Link href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
-            <BriefcaseBusiness />
-            View LinkedIn
-            <ArrowUpRight />
-          </Link>
-        </Button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild variant="outline">
+            <Link href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
+              <BriefcaseBusiness />
+              View LinkedIn
+              <ArrowUpRight />
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/activities">
+              <Users />
+              Leadership & activities
+            </Link>
+          </Button>
+        </div>
       </PageHero>
 
       <SectionContainer>
+        <Reveal className="mx-auto mb-12 max-w-5xl rounded-3xl border border-primary/20 bg-primary/6 p-6 sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">How the experience connects</p>
+          <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
+            Customer and resale work trained me to uncover intended use, budget, condition, and compatibility constraints. PC building made testing and diagnosis concrete; research strengthened evaluation and documentation; and event work strengthened coordination when needs changed.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {transferableStrengths.map((strength) => (
+              <Badge key={strength} variant="secondary">{strength}</Badge>
+            ))}
+          </div>
+        </Reveal>
+
         <div className="mx-auto max-w-5xl">
-          {experiences.map((item, index) => (
+          {workExperience.map((item, index) => (
             <Reveal key={`${item.role}-${item.organization}`} delay={(index % 2) * 0.06}>
               <article className="relative grid gap-6 border-b border-border/70 py-10 first:pt-0 last:border-b-0 lg:grid-cols-[0.38fr_1fr] lg:gap-14">
                 <div>

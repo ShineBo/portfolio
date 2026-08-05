@@ -11,8 +11,8 @@ export function EducationSection() {
     <SectionContainer className="border-t border-border/50">
       <SectionHeading
         eyebrow="Education"
-        title="Technical depth, with human context."
-        description="A liberal-arts Computer Science foundation taught me to consider people and society. Digital Engineering now extends that thinking into software, networks, security, hardware, and connected systems."
+        title="A broad foundation with a software engineering direction."
+        description="My completed Computer Science degree built software foundations and human context. Digital Engineering adds project-based study across software, networks, security, hardware, and connected systems."
       />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">

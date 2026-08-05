@@ -54,11 +54,11 @@ export const activities: Activity[] = [
     period: "Current",
     location: "Phuket, Thailand",
     description:
-      "Serving as club president, helping international students connect with one another and participate more confidently in campus and community life.",
+      "Serving as club president is my main student-leadership commitment: helping international students connect, participate confidently, and feel represented while coordinating people and shared responsibilities across cultures.",
     highlights: [
-      "Lead intercultural student engagement and represent international-student perspectives",
-      "Coordinate with students and university stakeholders around club activities",
-      "Help create an inclusive, welcoming community across nationalities",
+      "Listen to and represent international-student perspectives while communicating across different backgrounds",
+      "Plan and coordinate club activities with students and university stakeholders, keeping responsibilities and next steps clear",
+      "Practise inclusive leadership, teamwork, prioritization, adaptability, and reliable follow-through while helping create a welcoming community",
     ],
     sources: [
       {

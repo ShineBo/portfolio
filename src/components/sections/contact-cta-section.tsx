@@ -18,10 +18,10 @@ export function ContactCtaSection() {
             <div className="max-w-3xl">
               <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-background/60">Open to opportunities</p>
               <h2 className="text-4xl font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-                Looking for a curious early-career builder?
+                Looking for a thoughtful early-career software builder?
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-background/65 sm:text-lg">
-                I&apos;m open to internships and junior opportunities across software development, full-stack and backend work, digital engineering, and practical technology.
+                I&apos;m open to software engineering, full-stack/backend, and adjacent Digital Engineering internships or junior opportunities where I can contribute, learn from review, and grow with a team.
               </p>
             </div>
 
