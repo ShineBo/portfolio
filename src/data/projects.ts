@@ -103,7 +103,7 @@ export const projects: Project[] = [
       },
     ],
     liveDemo: "https://portfolio-shinebobo.vercel.app",
-    featuredOrder: 1,
+    featuredOrder: 3,
     overview:
       "I built this portfolio as a central, maintainable record of my work rather than a single static landing page. Its content is stored separately from the interface so project evidence, skill context, and future case-study media can be updated without redesigning every page. I also use it to practise responsible AI-assisted development while keeping product decisions, review, validation, and final responsibility with me.",
     contributions: [
@@ -143,7 +143,7 @@ export const projects: Project[] = [
         url: "https://github.com/ShineBo/rems-backend-gp1",
       },
     ],
-    featuredOrder: 2,
+    featuredOrder: 1,
     overview:
       "REMS was a group exercise in separating a web client from a structured API. The prototype includes buyer and dealer registration and login, role-specific dashboards, and property listing workflows. It gave me hands-on exposure to coordinating changes across two TypeScript codebases.",
     contributions: [
@@ -178,7 +178,7 @@ export const projects: Project[] = [
           "https://github.com/Lin-Pyae/Movie-Recommendation/commits/main/?author=ShineBo",
       },
     ],
-    featuredOrder: 3,
+    featuredOrder: 4,
     overview:
       "This student project explores content-based movie recommendations using genre features and cosine-nearest-neighbour similarity. My eight public implementation commits span the model experiment, Flask integration, React result and detail flows, and a small Streamlit interface for testing the model.",
     contributions: [
@@ -212,7 +212,7 @@ export const projects: Project[] = [
         contributionUrl: "https://github.com/Lin-Pyae/cupidy/commits/master/?author=ShineBo",
       },
     ],
-    featuredOrder: 4,
+    featuredOrder: 2,
     overview:
       "Cupidy is a Python backend collaboration built around user profiles and matching. GitHub attributes 25 commits to my account, including implementation work and merges. I am presenting only the features that can be verified from my public commit history and merged pull request.",
     contributions: [

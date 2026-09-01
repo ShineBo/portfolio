@@ -75,6 +75,11 @@ export default function EducationPage() {
                         <ArrowUpRight className="size-3.5" />
                       </span>
                       <span className="mt-1 block text-xs leading-5 text-muted-foreground">{item.distinction.detail}</span>
+                      {item.distinction.linkLabel ? (
+                        <span className="mt-1 block text-[0.68rem] font-medium text-amber-700 dark:text-amber-300">
+                          {item.distinction.linkLabel}
+                        </span>
+                      ) : null}
                     </span>
                   </Link>
                 ) : null}

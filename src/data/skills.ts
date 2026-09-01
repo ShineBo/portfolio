@@ -209,16 +209,16 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Development Tools & AI-Assisted Workflow",
+    title: "Development Tools & AI-Assisted / Agentic Workflow",
     description:
-      "Tools and review habits I use for version control, local development, API testing, deployment, and responsible AI-assisted implementation.",
+      "Tools and review habits I use for version control, local development, API testing, deployment, and responsible AI-assisted or agentic implementation.",
     skills: [
       { name: "Git", evidence: "repeated-project-use" },
       { name: "GitHub", evidence: "repeated-project-use" },
       { name: "npm", evidence: "repeated-project-use" },
       { name: "Vercel", evidence: "project-exposure" },
       { name: "Postman", evidence: "project-exposure" },
-      { name: "AI-Assisted Development", evidence: "project-exposure" },
+      { name: "AI-Assisted & Agentic Development", evidence: "project-exposure" },
       { name: "Self-review & Automated Validation", evidence: "project-exposure" },
     ],
     projectExamples: [
@@ -227,7 +227,7 @@ export const skillCategories: SkillCategory[] = [
       { label: "Portfolio Builder", slug: "lap-portfolio-builder-platform" },
     ],
     evidenceNote:
-      "For this portfolio, I use an AI coding agent to support analysis, planning, scoped implementation, and debugging. I review the changes and validate them with type checks, linting, production builds, and visual inspection before accepting the result.",
+      "For this portfolio, I use an agentic coding workflow to support codebase analysis, planning, scoped implementation, debugging, and documentation. I review the changes and validate them with type checks, linting, production builds, and visual inspection before accepting the result.",
   },
 ]
 
@@ -292,8 +292,8 @@ export const learningAreas: LearningArea[] = [
     focus: "Moving beyond basic deployment toward clearer environments, configuration, monitoring, release checks, and dependable delivery workflows.",
   },
   {
-    title: "Responsible AI-assisted development",
-    focus: "Using AI coding tools to support exploration and iteration while keeping human judgement, self-review, automated checks, and final responsibility central.",
+    title: "Responsible AI-assisted & agentic development",
+    focus: "Using AI coding tools and agents to support exploration and iteration while keeping human judgement, self-review, automated checks, and final responsibility central.",
   },
   {
     title: "Collaborative engineering practice",

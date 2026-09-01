@@ -9,9 +9,9 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    role: "Research Intern — Flower Classification",
+    role: "Student Researcher — Flower Classification Project",
     organization: "Myanmar Institute of Theology · Liberal Arts Program",
-    type: "Academic Research Internship",
+    type: "Supervised Academic Research",
     period: "Jan – Jul 2025",
     description:
       "Completed a supervised machine-learning project covering image-data preparation, transfer-learning model development, evaluation, documentation, and a small interface for testing predictions.",

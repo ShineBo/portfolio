@@ -24,6 +24,7 @@ export type Education = {
     title: string
     detail: string
     url: string
+    linkLabel?: string
   }
 }
 
@@ -130,9 +131,10 @@ export const education: Education[] = [
       url: "https://www.computing.psu.ac.th/en/b-eng-digital-engineer-international-program/",
     },
     distinction: {
-      title: "Outstanding Academic Performance Award",
-      detail: "Academic year 2024 · First-year Digital Engineering",
+      title: "Outstanding Academic Performance Awards",
+      detail: "Academic years 2024 and 2025 · GPA 4.00/4.00 in both years",
       url: "https://computing.psu.ac.th/th/27931/",
+      linkLabel: "Official 2024 award announcement",
     },
   },
 ]

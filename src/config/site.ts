@@ -34,7 +34,7 @@ export const siteConfig = {
     "Full-Stack Developer",
     "Backend Developer",
     "Digital Engineering Intern",
-    "AI-Assisted Development",
+    "AI-Assisted and Agentic Development",
     "Web Developer",
     "Network and Security",
     "PC Hardware",

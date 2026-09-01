@@ -51,7 +51,7 @@ export const activities: Activity[] = [
     title: "President",
     organization: "PSU Phuket International Student Club",
     category: "Student Leadership",
-    period: "Current",
+    period: "Jun 2026 – Present",
     location: "Phuket, Thailand",
     description:
       "Serving as club president is my main student-leadership commitment: helping international students connect, participate confidently, and feel represented while coordinating people and shared responsibilities across cultures.",
@@ -95,7 +95,8 @@ export const activities: Activity[] = [
   },
   {
     title: "Cross-Cultural Data Analysis & Visualization Workshops",
-    organization: "PSU Phuket with SIT, Sojo, OMU & Shunan University",
+    organization:
+      "PSU Phuket with Shibaura Institute of Technology, Sojo University, Osaka Metropolitan University & Shunan University",
     category: "International Workshop",
     period: "2024 & 2025",
     location: "PSU Phuket · Thailand",

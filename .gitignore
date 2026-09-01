@@ -27,6 +27,7 @@ __pycache__/
 /CAREER_DOCUMENTS_GUIDE.md
 /CONTENT_GUIDE.md
 /output/
+/tmp/
 /scripts/generate_cv.py
 /scripts/generate_resume.py
 /requirements.txt

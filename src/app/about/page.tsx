@@ -37,7 +37,7 @@ const focusAreas = [
   "Understanding user and stakeholder needs before deciding what to build",
   "Building maintainable full-stack systems with accessible interfaces, clear APIs, and sensible data models",
   "Strengthening testing, debugging, documentation, and software-quality habits",
-  "Using AI-assisted development responsibly, with personal review and automated checks",
+  "Using AI-assisted and agentic development responsibly, with personal review and automated checks",
   "Deepening broader Digital Engineering foundations across networks, security, IoT, and connected systems",
   "Communicating technical work through active listening, documentation, presentations, and cross-cultural teamwork",
 ]

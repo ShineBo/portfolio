@@ -22,9 +22,9 @@ const capabilities = [
   },
   {
     number: "03",
-    title: "Responsible AI-assisted development",
-    description: "Use AI-assisted tools for scoped exploration and implementation, then review the changes and validate them with automated checks and visual testing.",
-    tools: "AI-assisted workflow · Human review · Checks",
+    title: "Responsible AI-assisted & agentic development",
+    description: "Use AI tools and coding agents for scoped exploration and implementation, then review the changes and validate them with automated checks and visual testing.",
+    tools: "Agentic workflow · Human review · Checks",
     icon: BrainCircuit,
   },
   {
