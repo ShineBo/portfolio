@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowDownRight, ArrowRight, Code2, Sparkles } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { InternshipAvailability } from "@/components/shared/internship-availability"
 import { SectionContainer } from "@/components/shared/section-container"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
@@ -16,15 +17,15 @@ const heroStats = [
 
 export function HeroSection() {
   return (
-    <SectionContainer className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden py-14 sm:py-20 lg:py-24">
+    <SectionContainer className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden py-12 sm:py-16 lg:py-16">
       <div className="absolute top-16 right-[8%] -z-10 size-64 rounded-full bg-primary/10 blur-3xl" />
 
-      <div className="grid w-full gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center xl:gap-20">
+      <div className="grid w-full gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-start xl:gap-20">
         <div className="max-w-4xl">
           <Reveal>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/6 px-3.5 py-2 text-xs font-semibold text-primary shadow-sm">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
               </span>
               {siteConfig.availability}
@@ -35,14 +36,14 @@ export function HeroSection() {
             <p className="eyebrow-line mb-5 text-xs font-bold uppercase tracking-[0.22em] text-primary">
               Software · Systems · Engineering
             </p>
-            <h1 className="max-w-4xl text-[clamp(3rem,8vw,6.6rem)] leading-[0.95] font-bold tracking-[-0.065em]">
+            <h1 className="max-w-4xl text-[clamp(2.75rem,5.2vw,4.6rem)] leading-[1.04] font-bold tracking-[-0.055em]">
               I build useful software and{" "}
               <span className="text-primary">practical digital systems.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.12}>
-            <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-7">
               I&apos;m <strong className="font-semibold text-foreground">Shine Bo Bo</strong>,
               a Computer Science graduate and third-year Digital Engineering student focused on
               software engineering. I bring project experience across full-stack development, AI/ML,
@@ -50,7 +51,7 @@ export function HeroSection() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.18} className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Reveal delay={0.18} className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href="/projects">
                 Explore my work
@@ -65,7 +66,15 @@ export function HeroSection() {
             </Button>
           </Reveal>
 
-          <Reveal delay={0.24} className="mt-11 grid max-w-2xl grid-cols-3 gap-3 border-t border-border/70 pt-6">
+          <Reveal delay={0.21} className="mt-8 max-w-2xl">
+            <InternshipAvailability compact />
+            <Link href="/contact#internship-availability" className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded text-xs font-semibold text-primary hover:underline">
+              Discuss timing and fit
+              <ArrowRight aria-hidden="true" className="size-3.5" />
+            </Link>
+          </Reveal>
+
+          <Reveal delay={0.24} className="mt-8 grid max-w-2xl grid-cols-3 gap-3 border-t border-border/70 pt-6">
             {heroStats.map((stat) => (
               <div key={stat.label}>
                 <p className="text-xl font-bold tracking-tight sm:text-2xl">{stat.value}</p>
@@ -77,7 +86,7 @@ export function HeroSection() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="relative mx-auto w-full max-w-sm lg:mr-0">
+        <Reveal delay={0.12} className="relative mx-auto w-full max-w-sm lg:mt-20 lg:mr-0">
           <div className="absolute -inset-5 -z-10 rotate-3 rounded-[2.5rem] border border-primary/15 bg-primary/6" />
           <div className="glass-panel relative overflow-hidden rounded-[2rem] p-3">
             <div className="relative mx-auto h-90 w-full overflow-hidden rounded-[1.45rem] bg-muted sm:h-105">

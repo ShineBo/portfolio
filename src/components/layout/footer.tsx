@@ -34,9 +34,12 @@ export function Footer() {
                 rel={href.startsWith("http") || href.endsWith(".pdf") ? "noopener noreferrer" : undefined}
                 className="focus-ring group inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-4 py-2.5 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
               >
-                <Icon className="size-4" />
+                <Icon className="size-4" aria-hidden="true" />
                 {label}
-                <ArrowUpRight className="size-3.5 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                {href.startsWith("http") || href.endsWith(".pdf") ? (
+                  <span className="sr-only"> (opens in a new tab)</span>
+                ) : null}
+                <ArrowUpRight aria-hidden="true" className="size-3.5 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             ))}
           </div>

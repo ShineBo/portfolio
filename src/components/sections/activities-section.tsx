@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, Globe2, Sparkles, Users } from "lucide-react"
+import { ArrowUpRight, BadgeCheck, Globe2, Sparkles, Users } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { SectionContainer } from "@/components/shared/section-container"
@@ -50,6 +50,14 @@ export function ActivitiesSection() {
                       <span className="font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">{item.category}</span>
                     </div>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                    {item.credential ? (
+                      <a href={item.credential.url} target="_blank" rel="noopener noreferrer" className="focus-ring mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full text-xs font-semibold text-primary hover:text-foreground">
+                        <BadgeCheck aria-hidden="true" className="size-3.5" />
+                        View NUS certificate
+                        <ArrowUpRight aria-hidden="true" className="size-3" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : null}
                   </div>
                 </article>
               </Reveal>

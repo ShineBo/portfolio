@@ -74,7 +74,7 @@ export default function ExperiencePage() {
                     </span>
                     <span className="font-mono text-xs font-semibold text-primary">{item.period}</span>
                   </div>
-                  <Badge variant="secondary" className="mt-4">{item.type}</Badge>
+                  <Badge variant="secondary" className="mt-4 h-auto max-w-full whitespace-normal py-1 text-left">{item.type}</Badge>
                 </div>
 
                 <div>

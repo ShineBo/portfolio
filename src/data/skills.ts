@@ -62,6 +62,23 @@ export const evidenceGuide: {
 
 export const skillCategories: SkillCategory[] = [
   {
+    title: "Software Engineering Foundations",
+    description:
+      "Completed Computer Science coursework that I continue to apply and deepen through Digital Engineering and collaborative software projects.",
+    skills: [
+      { name: "Software Engineering", evidence: "coursework-exposure" },
+      { name: "Data Structures & Algorithms", evidence: "coursework-exposure" },
+      { name: "System Analysis & Design", evidence: "coursework-exposure" },
+      { name: "ICT Project Management", evidence: "coursework-exposure" },
+    ],
+    projectExamples: [
+      { label: "REMS", slug: "rems-full-stack-system" },
+      { label: "Flower Classifier", slug: "lap-flower-classifier" },
+    ],
+    evidenceNote:
+      "Studied at MIT’s Liberal Arts Program, with a final project and a graded academic internship. My PSU Software Engineering focus builds on this foundation.",
+  },
+  {
     title: "Web Interfaces",
     description:
       "Tools and practices I have used to build responsive interfaces across personal, coursework, and team projects.",
@@ -157,11 +174,13 @@ export const skillCategories: SkillCategory[] = [
     projectExamples: [{ label: "Smart HVAC", slug: "iot-project" }],
   },
   {
-    title: "Networks & Security Foundations",
+    title: "Systems, Networks & Security Foundations",
     description:
-      "Foundational study from Digital Engineering coursework. These are learning areas—not claims of security-industry experience.",
+      "Completed Computer Science coursework and further Digital Engineering study in systems, networking, and security.",
     skills: [
       { name: "Networking Fundamentals", evidence: "coursework-exposure" },
+      { name: "Advanced Networking Coursework", evidence: "coursework-exposure" },
+      { name: "System Administration Fundamentals", evidence: "coursework-exposure" },
       { name: "Data Communications", evidence: "coursework-exposure" },
       { name: "Network & Security Concepts", evidence: "coursework-exposure" },
       { name: "Cybersecurity Fundamentals", evidence: "coursework-exposure" },
@@ -170,7 +189,7 @@ export const skillCategories: SkillCategory[] = [
     ],
     projectExamples: [],
     evidenceNote:
-      "Developed through PSU Digital Engineering modules, guided exercises, and independent study.",
+      "MIT coursework includes System Administration, Operating Systems, Introduction to Networking, Advanced Networking, and ICT Security. PSU adds further networking, security, and cryptography study.",
   },
   {
     title: "PC Hardware, Equipment Resale & Customer Support",
@@ -233,19 +252,19 @@ export const skillCategories: SkillCategory[] = [
 
 export const softSkills: SoftSkill[] = [
   {
-    title: "Leadership & inclusive coordination",
+    title: "Leadership & group facilitation",
     evidence:
-      "Developed as president of the PSU Phuket International Student Club and through 230 recorded university activity hours.",
+      "Developed as president of the PSU Phuket International Student Club and through 230 recorded university activity hours. The AUS 2026 credential also records group facilitation and leadership learning.",
   },
   {
     title: "Cross-cultural collaboration",
     evidence:
-      "Practised through AUS 2026, the Tokyo design workshop, and two data-visualization exchanges with students from across Asia.",
+      "Practised through AUS 2026, the Tokyo design workshop, and two data-visualization exchanges. The NUS credential includes cultural competence and sensitivity, team dynamics, and relationship building.",
   },
   {
     title: "Communication & public speaking",
     evidence:
-      "Strengthened through English-language presentations, a Youth & Mental Health podcast guest role, customer conversations, and event support.",
+      "Strengthened through English-language presentations, a Youth & Mental Health podcast guest role, customer conversations, and event support. Effective communication is also recorded in the AUS credential.",
   },
   {
     title: "Practical problem-solving & customer awareness",
@@ -270,7 +289,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: "Social awareness & ethical perspective",
     evidence:
-      "Shaped by a liberal-arts curriculum, community volunteering, and creative work for the One Billion Rising gender-equality project.",
+      "Shaped by ethics, human rights, counselling, personality, wellbeing, and environmental/community coursework; One Billion Rising creative advocacy; and global-citizenship learning at AUS 2026.",
   },
 ]
 

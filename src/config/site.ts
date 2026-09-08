@@ -1,11 +1,13 @@
+import { careerAvailability } from "@/data/career"
+
 export const siteConfig = {
   name: "Shine Bo Bo",
   title: "Shine Bo Bo — Software & Digital Engineering",
   description:
-    "Portfolio of Shine Bo Bo, a Computer Science graduate and Digital Engineering student focused on software engineering, with project experience across full-stack systems, AI/ML, connected technology, and practical problem-solving.",
+    "Shine Bo Bo, Computer Science graduate and Digital Engineering student seeking remote software internships. Explore full-stack and backend projects, academic research, leadership, and the planned PSU internship in 2027.",
   url: "https://portfolio-shinebobo.vercel.app",
   email: "shinebobo648@gmail.com",
-  availability: "Open to software and digital engineering opportunities",
+  availability: careerAvailability.status,
   links: {
     github: "https://github.com/ShineBo",
     linkedin: "https://www.linkedin.com/in/s02bb/",
@@ -30,6 +32,7 @@ export const siteConfig = {
     "Digital Engineering",
     "Software Developer",
     "Software Engineering Intern",
+    "Remote Software Internship",
     "Junior Software Developer",
     "Full-Stack Developer",
     "Backend Developer",

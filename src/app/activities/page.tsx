@@ -3,6 +3,7 @@ import Link from "next/link"
 import {
   ArrowUpRight,
   BarChart3,
+  BadgeCheck,
   Check,
   Globe2,
   HeartHandshake,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { CredentialCard } from "@/components/shared/credential-card"
 import { PageHero } from "@/components/shared/page-hero"
 import { SectionContainer } from "@/components/shared/section-container"
 import { SectionHeading } from "@/components/shared/section-heading"
@@ -68,6 +70,13 @@ function ActivityCard({ item, index }: { item: Activity; index: number }) {
             </li>
           ))}
         </ul>
+
+        {item.credential ? (
+          <a href={`#${item.credential.id}`} className="focus-ring mt-6 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-primary hover:text-foreground">
+            <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />
+            Certificate & programme learning
+          </a>
+        ) : null}
 
         {item.sources?.length ? (
           <div className="mt-auto flex flex-wrap gap-x-4 gap-y-2 pt-6">
@@ -124,6 +133,11 @@ export default function ActivitiesPage() {
             <ActivityCard key={`${item.title}-${item.period}`} item={item} index={index} />
           ))}
         </div>
+        {featuredActivities.map((item) => item.credential ? (
+          <div key={item.credential.id} id={item.credential.id} className="mt-8 scroll-mt-24">
+            <CredentialCard credential={item.credential} />
+          </div>
+        ) : null)}
       </SectionContainer>
 
       <SectionContainer className="border-t border-border/50">

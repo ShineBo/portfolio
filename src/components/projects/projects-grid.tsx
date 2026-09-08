@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { RotateCcw } from "lucide-react"
 
 import { ProjectCard } from "@/components/shared/project-card"
+import { Button } from "@/components/ui/button"
 import type { Project, ProjectDomain } from "@/data/projects"
 import { cn } from "@/lib/utils"
 
@@ -74,6 +76,7 @@ function FilterBar<T extends string>({
             key={filter.id}
             type="button"
             aria-pressed={activeFilter === filter.id}
+            aria-controls="project-results"
             onClick={() => onChange(filter.id)}
             className={cn(
               "focus-ring rounded-full border px-4 py-2.5 text-sm font-semibold transition-all",
@@ -102,6 +105,12 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
       ),
     [contextFilter, focusFilter, projects]
   )
+  const hasFilters = focusFilter !== "all" || contextFilter !== "all"
+
+  function resetFilters() {
+    setFocusFilter("all")
+    setContextFilter("all")
+  }
 
   return (
     <>
@@ -118,13 +127,24 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           activeFilter={contextFilter}
           onChange={setContextFilter}
         />
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+          <p className="font-mono text-xs leading-5 text-muted-foreground" role="status" aria-atomic="true">
+            Showing {visibleProjects.length} of {projects.length} case studies
+          </p>
+          {hasFilters ? (
+            <Button variant="ghost" size="sm" onClick={resetFilters}>
+              <RotateCcw aria-hidden="true" />
+              Reset filters
+            </Button>
+          ) : null}
+        </div>
       </div>
 
-      <motion.div layout className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+      <motion.div id="project-results" layout={!reduceMotion} className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <AnimatePresence initial={false} mode="popLayout">
           {visibleProjects.map((project) => (
             <motion.div
-              layout
+              layout={!reduceMotion}
               key={project.slug}
               initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -144,12 +164,12 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           <p className="mt-2 text-sm text-muted-foreground">
             Choose a broader focus or context to see more work.
           </p>
+          <Button variant="outline" className="mt-5" onClick={resetFilters}>
+            <RotateCcw aria-hidden="true" />
+            Show all projects
+          </Button>
         </div>
       ) : null}
-
-      <p className="mt-8 font-mono text-xs text-muted-foreground" aria-live="polite">
-        Showing {visibleProjects.length} of {projects.length} detailed case studies
-      </p>
     </>
   )
 }

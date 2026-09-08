@@ -21,10 +21,10 @@ export function EducationSection() {
             <article className="glass-panel interactive-card relative h-full overflow-hidden rounded-3xl p-7 transition-all duration-500 sm:p-9">
               <div className="absolute -right-12 -top-12 size-40 rounded-full border border-primary/10 bg-primary/5" />
               <div className="relative flex items-start justify-between gap-5">
-                <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
                   <GraduationCap className="size-5" />
                 </span>
-                <Badge variant={index === 1 ? "default" : "secondary"}>{item.status}</Badge>
+                <Badge className="h-auto min-w-0 shrink whitespace-normal py-1 text-right" variant={index === 1 ? "default" : "secondary"}>{item.status}</Badge>
               </div>
               <h3 className="relative mt-8 text-2xl font-bold tracking-[-0.035em]">{item.degree}</h3>
               <p className="relative mt-2 text-sm text-muted-foreground">{item.school}</p>

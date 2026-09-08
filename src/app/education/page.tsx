@@ -35,7 +35,7 @@ export default function EducationPage() {
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                   <div className="max-w-3xl">
                     <div className="flex flex-wrap gap-2">
-                      <Badge>{item.status}</Badge>
+                      <Badge className="h-auto whitespace-normal py-1">{item.status}</Badge>
                       <Badge variant="outline">{item.period}</Badge>
                     </div>
                     <h2 className="mt-5 text-2xl font-bold tracking-[-0.04em] sm:text-3xl">{item.degree}</h2>
@@ -56,6 +56,10 @@ export default function EducationPage() {
                     </div>
                   ) : null}
                 </div>
+
+                {item.completionNote ? (
+                  <p className="mt-5 max-w-3xl text-sm font-medium leading-6 text-foreground/85">{item.completionNote}</p>
+                ) : null}
 
                 <p className="mt-7 max-w-4xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
                   {item.description}
@@ -119,7 +123,7 @@ export default function EducationPage() {
                         <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{group.title}</h4>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {group.items.map((course) => (
-                            <Badge key={course} variant="secondary" className="h-auto py-1.5 font-normal">
+                            <Badge key={course} variant="secondary" className="h-auto max-w-full whitespace-normal py-1.5 text-left font-normal">
                               {course}
                             </Badge>
                           ))}

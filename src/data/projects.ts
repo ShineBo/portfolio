@@ -230,7 +230,7 @@ export const projects: Project[] = [
     title: "Flower Classification Research Prototype",
     slug: "lap-flower-classifier",
     description:
-      "An academic image-classification prototype using transfer learning, evaluation plots, saved models, and a Streamlit inference interface.",
+      "A supervised academic internship project using transfer learning, evaluation plots, saved models, and a Streamlit inference interface.",
     year: "2025",
     status: "Prototype",
     domains: ["ai-data"],
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     ],
     featuredOrder: 5,
     overview:
-      "This coursework prototype classifies five flower categories with a MobileNetV2 transfer-learning workflow. The repository includes training and prediction code, saved models, evaluation visualizations, and a Streamlit interface for trying an image. It represents practical academic exposure, not production machine-learning experience.",
+      "Completed as a graded internship subject in my Computer Science degree at MIT, this supervised research prototype classifies five flower categories with a MobileNetV2 transfer-learning workflow. The repository includes training and prediction code, saved models, evaluation visualizations, and a Streamlit interface for trying an image. It represents practical academic internship experience.",
     contributions: [
       "Prepared the five-class training and evaluation workflow",
       "Applied MobileNetV2 transfer learning and saved model checkpoints",

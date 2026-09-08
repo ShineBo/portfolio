@@ -11,6 +11,7 @@ export type Education = {
   location: string
   status: string
   period: string
+  completionNote?: string
   gpa?: string
   description: string
   highlights: string[]
@@ -36,19 +37,45 @@ export const education: Education[] = [
     location: "Yangon, Myanmar",
     status: "Graduated",
     period: "2021 – 2025",
+    completionNote: "Degree awarded November 2025 · 123-credit programme",
     gpa: "3.74/4.00",
     description:
       "A Computer Science degree shaped by a broad liberal-arts education. Alongside software and computing foundations, the program developed my awareness of people, society, ethics, culture, and the contexts in which technology is used.",
     highlights: [
-      "Programming, software engineering, database, operating-system, web, and mobile foundations",
+      "Completed software engineering, data structures and algorithms, system analysis and design, and ICT project management",
       "Interdisciplinary study across society, rights, ethics, religion, communication, and wellbeing",
-      "A human-centred perspective that connects technical decisions with people and context",
+      "Graded academic internship and final project, alongside a human-centred liberal-arts foundation",
     ],
     courseworkLabel: "Selected coursework completed",
     courseworkGroups: [
       {
+        title: "Software & application development",
+        items: [
+          "Software Engineering",
+          "Data Structures and Algorithms",
+          "System Analysis and Design",
+          "ICT Project Management",
+          "Python and Java Programming",
+          "Web System Development",
+          "Mobile Development",
+          "Artificial Intelligence",
+        ],
+      },
+      {
+        title: "Systems, databases & networks",
+        items: [
+          "System Administration",
+          "Operating Systems",
+          "Database Theory",
+          "Database Management Systems",
+          "Introduction to Networking",
+          "Advanced Networking",
+          "ICT Security",
+        ],
+      },
+      {
         title: "Language, communication & wellbeing",
-        items: ["Korean Language Basics", "English", "Counselling", "Wellbeing"],
+        items: ["Korean 1 and 2", "English", "Introduction to Counselling", "Individual Difference and Personality", "Wellbeing"],
       },
       {
         title: "Society, rights & civic life",
@@ -59,6 +86,7 @@ export const education: Education[] = [
           "Human Rights",
           "Peace Education",
           "You and Your World",
+          "Environmental Pollutions and Community Solutions",
         ],
       },
       {
@@ -88,6 +116,7 @@ export const education: Education[] = [
     location: "Phuket, Thailand",
     status: "3rd year · Software Engineering focus",
     period: "2024 – Present",
+    completionNote: "Expected graduation 2028 · Full-year curriculum internship in Year 4 after Year 3 ends around May 2027",
     gpa: "4.00/4.00",
     description:
       "A 120-credit, project- and real-case-based engineering program connecting software, automation, connected systems, and cybersecurity. My Year 3 Software Engineering focus builds on earlier Computer Science and software study while the wider program keeps a broader systems perspective.",

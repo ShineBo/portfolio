@@ -24,7 +24,12 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
 
   return (
     <Card className={cn("interactive-card h-full p-0", className)}>
-      <Link href={getProjectHref(project)} className="focus-ring flex h-full flex-col rounded-3xl">
+      <Link
+        href={getProjectHref(project)}
+        aria-label={`View ${project.title} case study`}
+        className="focus-ring flex h-full flex-col rounded-3xl"
+        style={{ outlineOffset: -4 }}
+      >
         <ProjectVisual
           project={project}
           className={priority ? "min-h-64 sm:min-h-72" : undefined}
@@ -42,7 +47,7 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
                 </Badge>
               ) : null}
             </div>
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border/80 transition-all duration-300 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:border-primary/35 group-hover/card:bg-primary group-hover/card:text-primary-foreground">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full border border-border/80 transition-all duration-300 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:border-primary/35 group-hover/card:bg-primary group-hover/card:text-primary-foreground">
               <ArrowUpRight className="size-4" />
             </span>
           </div>
@@ -59,7 +64,7 @@ export function ProjectCard({ project, className, priority = false }: ProjectCar
               <span>
                 {projectContextLabels[project.context]} · {projectRelationshipLabels[project.relationship]}
               </span>
-              <span>{project.year}</span>
+              <span className="shrink-0">{project.year}</span>
             </div>
             <p className="mt-2 text-xs leading-5 text-foreground/80">
               {project.relationship === "external-contributor"

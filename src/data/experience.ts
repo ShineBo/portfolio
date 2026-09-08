@@ -11,10 +11,10 @@ export const experiences: Experience[] = [
   {
     role: "Student Researcher — Flower Classification Project",
     organization: "Myanmar Institute of Theology · Liberal Arts Program",
-    type: "Supervised Academic Research",
+    type: "Credit-bearing Academic Internship",
     period: "Jan – Jul 2025",
     description:
-      "Completed a supervised machine-learning project covering image-data preparation, transfer-learning model development, evaluation, documentation, and a small interface for testing predictions.",
+      "Completed a supervised machine-learning project as a graded internship subject in the Computer Science degree, earning academic internship credit. The work covered image-data preparation, transfer-learning model development, evaluation, documentation, and a small interface for testing predictions.",
     highlights: [
       "Prepared and organized image data across five flower categories using a repeatable workflow",
       "Trained, evaluated, and compared a MobileNetV2 transfer-learning workflow",

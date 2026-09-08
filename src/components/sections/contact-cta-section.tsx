@@ -2,9 +2,11 @@ import Link from "next/link"
 import { ArrowRight, BriefcaseBusiness, Code2, Mail } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { InternshipAvailability } from "@/components/shared/internship-availability"
 import { SectionContainer } from "@/components/shared/section-container"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
+import { careerAvailability } from "@/data/career"
 
 export function ContactCtaSection() {
   return (
@@ -16,12 +18,12 @@ export function ContactCtaSection() {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
-              <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-background/60">Open to opportunities</p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-background/60">{careerAvailability.status}</p>
               <h2 className="text-4xl font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
                 Looking for a thoughtful early-career software builder?
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-background/65 sm:text-lg">
-                I&apos;m open to software engineering, full-stack/backend, and adjacent Digital Engineering internships or junior opportunities where I can contribute, learn from review, and grow with a team.
+                {careerAvailability.opportunities}
               </p>
             </div>
 
@@ -32,6 +34,8 @@ export function ContactCtaSection() {
               </Link>
             </Button>
           </div>
+
+          <InternshipAvailability compact inverse className="mt-10" />
 
           <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-background/15 pt-6 text-sm text-background/65">
             <Link href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2 hover:text-background">

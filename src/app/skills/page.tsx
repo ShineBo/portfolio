@@ -18,10 +18,12 @@ import {
 } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { CredentialCard } from "@/components/shared/credential-card"
 import { PageHero } from "@/components/shared/page-hero"
 import { SectionContainer } from "@/components/shared/section-container"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { Badge } from "@/components/ui/badge"
+import { ausCredential } from "@/data/credentials"
 import {
   evidenceGuide,
   learningAreas,
@@ -36,17 +38,18 @@ export const metadata: Metadata = {
     "A project-backed view of Shine Bo Bo's technical exposure, software engineering direction, current learning goals, and evidence-based collaboration strengths.",
 }
 
-const categoryIcons = [
-  Code2,
-  Server,
-  Database,
-  BrainCircuit,
-  Cpu,
-  ShieldCheck,
-  Wrench,
-  Layers3,
-  GitBranch,
-]
+const categoryIcons: Record<string, typeof Code2> = {
+  "Software Engineering Foundations": BookOpen,
+  "Web Interfaces": Code2,
+  "APIs & Backend": Server,
+  "Data & Web Systems": Database,
+  "AI & Data Projects": BrainCircuit,
+  "IoT & Digital Engineering": Cpu,
+  "Systems, Networks & Security Foundations": ShieldCheck,
+  "PC Hardware, Equipment Resale & Customer Support": Wrench,
+  "Java & Application Foundations": Layers3,
+  "Development Tools & AI-Assisted / Agentic Workflow": GitBranch,
+}
 
 const technicalEvidence: Exclude<SkillEvidence, "learning-now">[] = [
   "repeated-project-use",
@@ -121,7 +124,7 @@ export default function SkillsPage() {
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {skillCategories.map((category, index) => {
-            const Icon = categoryIcons[index] ?? Sparkles
+            const Icon = categoryIcons[category.title] ?? Sparkles
 
             return (
               <Reveal key={category.title} delay={(index % 3) * 0.05} className="h-full">
@@ -154,7 +157,7 @@ export default function SkillsPage() {
                               <Badge
                                 key={skill.name}
                                 variant="outline"
-                                className={`h-7 px-2.5 font-normal ${evidenceStyles[skill.evidence]}`}
+                                className={`h-auto min-h-7 max-w-full whitespace-normal px-2.5 py-1 text-left font-normal ${evidenceStyles[skill.evidence]}`}
                               >
                                 {skill.name}
                               </Badge>
@@ -197,11 +200,16 @@ export default function SkillsPage() {
 
       <SectionContainer className="border-t border-border/50">
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-          <SectionHeading
-            eyebrow="How I work"
-            title="People skills are part of the engineering work."
-            description="These strengths are supported by leadership, customer conversations, group projects, research, presentations, volunteering, and cross-cultural collaboration—not unsupported personality labels."
-          />
+          <div>
+            <SectionHeading
+              eyebrow="How I work"
+              title="People skills are part of the engineering work."
+              description="These strengths are supported by leadership, customer conversations, group projects, research, presentations, volunteering, and cross-cultural collaboration."
+            />
+            <div className="mt-8">
+              <CredentialCard credential={ausCredential} compact />
+            </div>
+          </div>
 
           <div className="divide-y divide-border/70 border-y border-border/70">
             {softSkills.map((skill, index) => (

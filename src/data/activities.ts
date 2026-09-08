@@ -1,3 +1,5 @@
+import { ausCredential, type Credential } from "@/data/credentials"
+
 export type ActivitySource = {
   label: string
   url: string
@@ -13,6 +15,7 @@ export type Activity = {
   highlights: string[]
   sources?: ActivitySource[]
   featured?: boolean
+  credential?: Credential
 }
 
 export const activityStats = [
@@ -23,18 +26,19 @@ export const activityStats = [
 
 export const activities: Activity[] = [
   {
-    title: "Selected PSU Delegate — Asian Undergraduate Symposium 2026",
+    title: "PSU Delegate — Asian Undergraduate Symposium 2026",
     organization: "NUS College · ASEAN University Network Summer Camp",
     category: "International Program",
     period: "6–18 Jul 2026",
     location: "Singapore",
     description:
-      "Selected by Prince of Songkla University to join undergraduates from across Asia for NUS College’s two-week ‘Communities in Action’ symposium.",
+      "Represented Prince of Songkla University at NUS College’s two-week ‘Communities in Action’ symposium, joining undergraduates from across Asia for academic and intercultural exchange.",
     highlights: [
-      "Worked across cultures on community-focused challenges and perspectives",
+      "Practised group facilitation, communication, and collaborative problem-solving around community challenges",
       "Explored sustainability and innovation, heritage and culture, and inclusivity and resilience",
       "Represented PSU’s College of Computing in an international cohort",
     ],
+    credential: ausCredential,
     sources: [
       {
         label: "Official PSU selection notice",

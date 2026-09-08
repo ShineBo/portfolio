@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight, BriefcaseBusiness, Code2, FileText, Files, Mail, MessageSquareText } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { InternshipAvailability } from "@/components/shared/internship-availability"
 import { PageHero } from "@/components/shared/page-hero"
 import { SectionContainer } from "@/components/shared/section-container"
 import { Button } from "@/components/ui/button"
@@ -10,7 +11,7 @@ import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Shine Bo Bo about software engineering, full-stack/backend, Digital Engineering, or related internship and junior opportunities.",
+  description: "Contact Shine Bo Bo about remote software and Digital Engineering internships now, or PSU’s required full-year internship in 2027. Expected graduation: 2028.",
 }
 
 const contactMethods = [
@@ -68,6 +69,8 @@ export default function ContactPage() {
       </PageHero>
 
       <SectionContainer>
+        <InternshipAvailability id="internship-availability" className="mb-12" />
+
         <div className="grid gap-5 md:grid-cols-2">
           {contactMethods.map(({ title, description, href, label, icon: Icon }, index) => (
             <Reveal key={title} delay={(index % 2) * 0.06} className="h-full">
@@ -136,7 +139,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-xl font-bold tracking-tight">A helpful first message</h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-              Tell me what your team is building, the early-career role you are considering, and which skills or project evidence matter most. A clear note helps me understand the opportunity and respond thoughtfully.
+              Tell me what your team is building, the role you are considering, and which skills or project evidence matter most. Please include the location or remote arrangement, expected start date, duration, and weekly hours so we can discuss a good fit with my studies or PSU placement.
             </p>
           </div>
         </Reveal>

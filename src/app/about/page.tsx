@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight, Braces, Compass, Target, Users } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { InternshipAvailability } from "@/components/shared/internship-availability"
 import { PageHero } from "@/components/shared/page-hero"
 import { SectionContainer } from "@/components/shared/section-container"
 import { SectionHeading } from "@/components/shared/section-heading"
@@ -88,6 +89,10 @@ export default function AboutPage() {
             </Reveal>
           </div>
         </div>
+
+        <Reveal className="mt-16">
+          <InternshipAvailability />
+        </Reveal>
 
         <div className="mt-20 grid gap-5 lg:grid-cols-3">
           {profileCards.map(({ title, description, icon: Icon }, index) => (
