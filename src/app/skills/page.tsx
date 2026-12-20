@@ -3,6 +3,8 @@ import Link from "next/link"
 import {
   ArrowUpRight,
   BookOpen,
+  Container,
+  FlaskConical,
   BrainCircuit,
   Code2,
   Cpu,
@@ -40,6 +42,8 @@ export const metadata: Metadata = {
 
 const categoryIcons: Record<string, typeof Code2> = {
   "Software Engineering Foundations": BookOpen,
+  "Containers & Service Integration": Container,
+  "Testing & Recovery": FlaskConical,
   "Web Interfaces": Code2,
   "APIs & Backend": Server,
   "Data & Web Systems": Database,
@@ -75,54 +79,29 @@ export default function SkillsPage() {
     <>
       <PageHero
         eyebrow="Skills in practice"
-        title="A project-backed toolkit with a software engineering direction."
-        description="These are tools and concepts I have used in coursework, personal builds, team projects, research, and practical hardware or customer work. They show evidence of exposure—not professional mastery—and I am continuing to deepen them through practice."
+        title="What I’ve used and where"
+        description="My software experience comes from coursework, personal and team projects, and research. The labels show how I’ve used each skill, including hands-on experience with hardware and customers."
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-4 py-2 text-sm font-medium text-foreground">
-          <BookOpen className="size-4 text-primary" />
-          Student, project, and hands-on work experience
-        </div>
+        <nav aria-label="Skills sections" className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary">
+          <a href="#technical" className="focus-ring hover:underline">Technical skills ↓</a>
+          <a href="#people" className="focus-ring hover:underline">People skills ↓</a>
+          <a href="#learning" className="focus-ring hover:underline">Learning goals ↓</a>
+        </nav>
       </PageHero>
 
-      <SectionContainer>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-20">
-          <div>
-            <SectionHeading
-              eyebrow="How to read this page"
-              title="Evidence, not ability ratings."
-              description="The labels below describe where I have encountered and applied a skill. They are not percentages, seniority levels, or claims of fluency."
-            />
-            <Reveal delay={0.08}>
-              <div className="mt-7 rounded-2xl border border-border/70 bg-secondary/45 p-4 text-sm leading-6 text-muted-foreground">
-                A project can provide real hands-on practice without being the same as production experience. I use these labels to keep that distinction clear.
+      <SectionContainer id="technical" className="pt-8 sm:pt-10 lg:pt-10">
+        <details className="mb-6 rounded-2xl border bg-card p-5">
+          <summary className="focus-ring w-fit cursor-pointer text-sm font-semibold">How to read the experience labels</summary>
+          <dl className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {evidenceGuide.map(item => (
+              <div key={item.level}>
+                <dt className="text-sm font-semibold">{item.label}</dt>
+                <dd className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</dd>
               </div>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {evidenceGuide.map((item, index) => (
-              <Reveal key={item.level} delay={index * 0.04} className="h-full">
-                <article className="glass-panel h-full rounded-2xl p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-primary" />
-                    <h2 className="text-sm font-bold tracking-tight">{item.label}</h2>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
-                </article>
-              </Reveal>
             ))}
-          </div>
-        </div>
-      </SectionContainer>
-
-      <SectionContainer className="border-t border-border/50">
-        <SectionHeading
-          eyebrow="Technical exposure"
-          title="Tools connected to hands-on work."
-          description="Each skill is grouped by the kind of evidence behind it, so the page shows both what I have used and the context in which I used it."
-        />
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          </dl>
+        </details>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {skillCategories.map((category, index) => {
             const Icon = categoryIcons[category.title] ?? Sparkles
 
@@ -198,12 +177,12 @@ export default function SkillsPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="border-t border-border/50">
+      <SectionContainer id="people" className="border-t border-border/50">
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div>
             <SectionHeading
               eyebrow="How I work"
-              title="People skills are part of the engineering work."
+              title="Working with people"
               description="These strengths are supported by leadership, customer conversations, group projects, research, presentations, volunteering, and cross-cultural collaboration."
             />
             <div className="mt-8">
@@ -233,17 +212,17 @@ export default function SkillsPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="border-t border-border/50">
+      <SectionContainer id="learning" className="border-t border-border/50">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Learning goals in progress"
-            title="Building depth without losing useful breadth."
-            description="These goals keep software engineering at the centre while continuing the wider systems perspective of Digital Engineering. They describe areas I am actively strengthening—not completed expertise."
+            title="What I’m practising next"
+            description="I want to keep improving the way I design, test and deliver software while drawing on my wider Digital Engineering studies."
           />
           <Reveal delay={0.08}>
             <div className="flex max-w-md items-start gap-3 rounded-2xl border border-primary/20 bg-primary/8 p-4 text-sm leading-6 text-muted-foreground">
               <Target className="mt-0.5 size-5 shrink-0 text-primary" />
-              The goal is steady depth: understand the fundamentals, apply them in a project, then reflect and improve.
+              My next step is to make tests and release checks as repeatable as the local container setup.
             </div>
           </Reveal>
         </div>

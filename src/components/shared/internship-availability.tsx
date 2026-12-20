@@ -35,7 +35,7 @@ export function InternshipAvailability({
       {!compact && (
         <div className="mb-7 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Availability</p>
-          <h2 className="mt-3 text-2xl font-bold tracking-[-0.035em] sm:text-3xl">A clear path from study to practice.</h2>
+          <h2 className="mt-3 text-2xl font-bold tracking-[-0.035em] sm:text-3xl">Internship timing and graduation</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{careerAvailability.introduction}</p>
         </div>
       )}

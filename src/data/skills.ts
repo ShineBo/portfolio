@@ -1,3 +1,5 @@
+import { activityHours } from "@/data/activities"
+
 export type SkillEvidence =
   | "repeated-project-use"
   | "practical-experience"
@@ -64,19 +66,59 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Software Engineering Foundations",
     description:
-      "Completed Computer Science coursework that I continue to apply and deepen through Digital Engineering and collaborative software projects.",
+      "I turned file-sharing requirements into access rules, a service design and browser tests during the Software Engineering module at PSU Phuket.",
     skills: [
       { name: "Software Engineering", evidence: "coursework-exposure" },
       { name: "Data Structures & Algorithms", evidence: "coursework-exposure" },
       { name: "System Analysis & Design", evidence: "coursework-exposure" },
       { name: "ICT Project Management", evidence: "coursework-exposure" },
+      { name: "Requirements & Modeling", evidence: "coursework-exposure" },
+      { name: "Architecture & Design", evidence: "coursework-exposure" },
+      { name: "Verification & Validation", evidence: "coursework-exposure" },
     ],
     projectExamples: [
+      { label: "Cloud Storage", slug: "cloud-storage" },
       { label: "REMS", slug: "rems-full-stack-system" },
       { label: "Flower Classifier", slug: "lap-flower-classifier" },
     ],
     evidenceNote:
-      "Studied at MIT’s Liberal Arts Program, with a final project and a graded academic internship. My PSU Software Engineering focus builds on this foundation.",
+      "My Computer Science degree at the Myanmar Institute of Theology included a final project and a graded academic internship. I completed the PSU Software Engineering module in Year 3, Semester 1.",
+  },
+  {
+    title: "Containers & Service Integration",
+    description:
+      "I connected services with Docker Compose, called a study kit checker over gRPC and used RabbitMQ to deliver one reading to two subscribers.",
+    skills: [
+      { name: "Docker & Docker Compose", evidence: "repeated-project-use" },
+      { name: "Docker Hub", evidence: "repeated-project-use" },
+      { name: "Nginx", evidence: "repeated-project-use" },
+      { name: "gRPC & Protocol Buffers", evidence: "repeated-project-use" },
+      { name: "RabbitMQ", evidence: "project-exposure" },
+      { name: "Redis", evidence: "project-exposure" },
+      { name: "WebSockets", evidence: "coursework-exposure" },
+    ],
+    projectExamples: [
+      { label: "Simple Shop", slug: "simple-shop" },
+      { label: "Temperature Notifications", slug: "temperature-notifications" },
+      { label: "Redis Visit Counter", slug: "redis-visit-counter" },
+    ],
+  },
+  {
+    title: "Testing & Recovery",
+    description:
+      "I checked user journeys across browser and API boundaries, including conflicting file revisions, revoked links and an unavailable service.",
+    skills: [
+      { name: "Playwright", evidence: "repeated-project-use" },
+      { name: "Supertest", evidence: "project-exposure" },
+      { name: "GitHub Actions", evidence: "project-exposure" },
+      { name: "Backup & Restore Testing", evidence: "project-exposure" },
+      { name: "Unit, Integration & System Testing", evidence: "project-exposure" },
+    ],
+    projectExamples: [
+      { label: "Cloud Storage", slug: "cloud-storage" },
+      { label: "Simple Shop", slug: "simple-shop" },
+    ],
+    evidenceNote: "In one local restore drill, all eight sampled file revisions matched their original hashes and both revoked links still denied access.",
   },
   {
     title: "Web Interfaces",
@@ -91,7 +133,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "HTML", evidence: "repeated-project-use" },
       { name: "CSS", evidence: "repeated-project-use" },
       { name: "shadcn/ui", evidence: "project-exposure" },
-      { name: "Responsive UI", evidence: "project-exposure" },
+      { name: "Responsive UI", evidence: "repeated-project-use" },
     ],
     projectExamples: [
       { label: "Portfolio", slug: "portfolio-website" },
@@ -107,14 +149,16 @@ export const skillCategories: SkillCategory[] = [
       { name: "Node.js", evidence: "repeated-project-use" },
       { name: "REST APIs", evidence: "repeated-project-use" },
       { name: "API Integration", evidence: "repeated-project-use" },
-      { name: "Express.js", evidence: "project-exposure" },
-      { name: "NestJS", evidence: "project-exposure" },
-      { name: "FastAPI", evidence: "project-exposure" },
+      { name: "Express.js", evidence: "repeated-project-use" },
+      { name: "NestJS", evidence: "repeated-project-use" },
+      { name: "FastAPI", evidence: "repeated-project-use" },
+      { name: "Keycloak & OpenID Connect", evidence: "project-exposure" },
       { name: "Flask", evidence: "project-exposure" },
-      { name: "Authentication Flows", evidence: "project-exposure" },
+      { name: "Authentication Flows", evidence: "repeated-project-use" },
     ],
     projectExamples: [
       { label: "REMS", slug: "rems-full-stack-system" },
+      { label: "Cloud Storage", slug: "cloud-storage" },
       { label: "Cupidy", slug: "cupidy" },
       { label: "Portfolio Builder", slug: "lap-portfolio-builder-platform" },
     ],
@@ -128,12 +172,13 @@ export const skillCategories: SkillCategory[] = [
       { name: "MySQL", evidence: "repeated-project-use" },
       { name: "PHP", evidence: "repeated-project-use" },
       { name: "CRUD Workflows", evidence: "repeated-project-use" },
-      { name: "PostgreSQL", evidence: "project-exposure" },
-      { name: "MongoDB & Mongoose", evidence: "project-exposure" },
+      { name: "PostgreSQL", evidence: "repeated-project-use" },
+      { name: "MongoDB & Mongoose", evidence: "repeated-project-use" },
       { name: "Laravel", evidence: "project-exposure" },
       { name: "Database Modelling", evidence: "coursework-exposure" },
     ],
     projectExamples: [
+      { label: "Simple Shop", slug: "simple-shop" },
       { label: "Inventory System", slug: "inventory-management-system" },
       { label: "Mini Cafe POS", slug: "mini-cafe-pos-system" },
       { label: "Cupidy", slug: "cupidy" },
@@ -171,7 +216,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Prototyping", evidence: "coursework-exposure" },
       { name: "Engineering Design", evidence: "coursework-exposure" },
     ],
-    projectExamples: [{ label: "Smart HVAC", slug: "iot-project" }],
+    projectExamples: [{ label: "Smart HVAC", slug: "iot-project" }, { label: "Temperature Notifications", slug: "temperature-notifications" }],
   },
   {
     title: "Systems, Networks & Security Foundations",
@@ -189,7 +234,7 @@ export const skillCategories: SkillCategory[] = [
     ],
     projectExamples: [],
     evidenceNote:
-      "MIT coursework includes System Administration, Operating Systems, Introduction to Networking, Advanced Networking, and ICT Security. PSU adds further networking, security, and cryptography study.",
+      "My coursework at the Myanmar Institute of Theology included System Administration, Operating Systems, Introduction to Networking, Advanced Networking, and ICT Security. PSU adds further networking, security, and cryptography study.",
   },
   {
     title: "PC Hardware, Equipment Resale & Customer Support",
@@ -254,7 +299,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: "Leadership & group facilitation",
     evidence:
-      "Developed as president of the PSU Phuket International Student Club and through 230 recorded university activity hours. The AUS 2026 credential also records group facilitation and leadership learning.",
+      `Developed as president of the PSU Phuket International Student Club and through ${activityHours.recorded} recorded university activity hours. The AUS 2026 credential also records group facilitation and leadership learning.`,
   },
   {
     title: "Cross-cultural collaboration",
@@ -264,7 +309,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: "Communication & public speaking",
     evidence:
-      "Strengthened through English-language presentations, a Youth & Mental Health podcast guest role, customer conversations, and event support. Effective communication is also recorded in the AUS credential.",
+      "I serve on the Media & Communication Department committee of the AUS Fellows Society. I’ve also practised speaking through seminar presentations, the Youth & Mental Health podcast, customer conversations and event support. The AUS credential includes effective communication.",
   },
   {
     title: "Practical problem-solving & customer awareness",
@@ -279,7 +324,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: "Organization, ownership & follow-through",
     evidence:
-      "Developed by balancing two degrees, project deadlines, 230 recorded activity hours, customer commitments, and responsibilities that required clear next steps and reliable completion.",
+      `Developed by balancing two degrees, project deadlines, ${activityHours.recorded} recorded activity hours, customer commitments, and responsibilities that required clear next steps and reliable completion.`,
   },
   {
     title: "Adaptability & self-directed learning",
@@ -304,11 +349,11 @@ export const learningAreas: LearningArea[] = [
   },
   {
     title: "Testing, debugging & software quality",
-    focus: "Developing stronger test planning, automated testing, defect investigation, review, and validation habits so software behaves as intended.",
+    focus: "Build on my Playwright and API tests by investigating failures, choosing the right level for each check and documenting reproducible defects.",
   },
   {
     title: "Delivery, deployment & observability",
-    focus: "Moving beyond basic deployment toward clearer environments, configuration, monitoring, release checks, and dependable delivery workflows.",
+    focus: "Build on Docker Compose and GitHub Actions practice by improving release checks, monitoring and recovery in different environments.",
   },
   {
     title: "Responsible AI-assisted & agentic development",

@@ -2,6 +2,7 @@ export type ProjectDomain =
   | "frontend"
   | "full-stack"
   | "backend-data"
+  | "services"
   | "ai-data"
   | "iot-embedded"
   | "desktop-game"
@@ -35,6 +36,9 @@ export type Project = {
   role: string
   techStack: string[]
   repositories: ProjectRepository[]
+  dockerImages?: string[]
+  previewCaption?: string
+  engineeringNote?: { title: string; detail: string; link: string; label: string }
   liveDemo?: string
   featuredOrder?: number
   overview: string
@@ -45,6 +49,7 @@ export type Project = {
 export type ArchiveProject = {
   title: string
   repository?: string
+  dockerImages?: string[]
   year: string
   technology: string
   context: "Coursework" | "Learning exercise"
@@ -55,6 +60,7 @@ export const projectDomainLabels: Record<ProjectDomain, string> = {
   frontend: "Frontend",
   "full-stack": "Full stack",
   "backend-data": "Backend & data",
+  services: "Services & containers",
   "ai-data": "AI & data",
   "iot-embedded": "IoT & embedded",
   "desktop-game": "Desktop & games",
@@ -84,6 +90,125 @@ export function isFeaturedProject(project: Project) {
 
 export const projects: Project[] = [
   {
+    title: "Cloud Storage & File Sharing",
+    slug: "cloud-storage",
+    description: "A team workspace where editors can replace a file without breaking its shared link. Owners control who can preview, download or edit it.",
+    year: "2026",
+    status: "Completed",
+    domains: ["full-stack", "backend-data", "services"],
+    context: "coursework",
+    relationship: "owner",
+    role: "Software Engineering final project, from requirements to recovery testing",
+    techStack: ["Next.js", "NestJS", "PostgreSQL", "Docker Compose", "TypeScript", "Keycloak", "Playwright", "GitHub Actions"],
+    repositories: [
+      { label: "Full-stack application", owner: "ShineBo/cloud_storage_file_sharing_system", url: "https://github.com/ShineBo/cloud_storage_file_sharing_system" },
+      { label: "Cloudspace UI prototype", owner: "ShineBo/Mockup-Project", url: "https://github.com/ShineBo/Mockup-Project" },
+    ],
+    featuredOrder: 1,
+    previewCaption: "Cloudspace, the early React and Vite interface prototype for the file workspace.",
+    overview: "What should happen to a link after a colleague edits a document? For my final project at PSU Phuket, I kept the link tied to the file and tracked revisions separately. The application checks the recipient’s access when they open the link, so a new revision can reach the right people without reopening revoked access.",
+    contributions: [
+      "Prototyped employee and administrator views in React, then built the Next.js interface and NestJS API.",
+      "Connected organization sign-in through Keycloak and added expiring links for individuals and groups.",
+      "Stored metadata and file hashes in PostgreSQL, with file contents on a private volume.",
+      "Separated email delivery from file operations using a worker that picks up queued messages after a restart.",
+      "Added Playwright checks for conflicting edits, revoked access and notification delivery to the GitHub Actions workflow.",
+    ],
+    engineeringNote: {
+      title: "Would a restore bring back revoked access?",
+      detail: "In a local Docker Compose recovery drill, I restored an encrypted backup into a separate instance. All eight file revisions matched their original hashes. The intended recipient could still download the file, while two revoked links remained blocked.",
+      label: "Read the recovery procedure",
+      link: "https://github.com/ShineBo/cloud_storage_file_sharing_system#protected-backups-and-recovery",
+    },
+    learnings: [
+      "Turn a sharing requirement into separate checks for identity, access and version history.",
+      "Handle simultaneous edits by detecting when a browser is working from an older revision.",
+      "Verify both file integrity and access permissions before reopening a restored workspace.",
+    ],
+  },
+  {
+    title: "Simple Shop",
+    slug: "simple-shop",
+    description: "A stationery store with saved carts and an optional study kit checker. Customers can still check out when the checker goes offline.",
+    year: "2026",
+    status: "Completed",
+    domains: ["full-stack", "backend-data", "services"],
+    context: "coursework",
+    relationship: "owner",
+    role: "Storefront, order API, gRPC service and container builds",
+    techStack: ["React", "Express", "MongoDB", "gRPC", "Protocol Buffers", "Docker Compose", "Nginx", "Supertest", "Playwright"],
+    repositories: [{ label: "Store and study kit service", owner: "ShineBo/ecommerce", url: "https://github.com/ShineBo/ecommerce" }],
+    dockerImages: ["ecommerce-frontend", "ecommerce-backend", "ecommerce-study-kit"],
+    featuredOrder: 2,
+    previewCaption: "Storefront concept using the original illustration from Simple Shop.",
+    overview: "Students can put together a stationery order and check whether anything is missing for an exam or a journaling session. The shop manages accounts, carts and orders. A separate service suggests items using only the cart and catalogue data it needs.",
+    contributions: [
+      "Built a React catalogue, an Express API and account-based carts in MongoDB.",
+      "Added payment slip submission and a manual order review workflow using sample payments.",
+      "Defined a Protocol Buffers contract for two interchangeable sets of study kit rules.",
+      "Published separate frontend, backend and checker images to Docker Hub.",
+      "Wrote API tests with Supertest and browser journeys with Playwright.",
+    ],
+    engineeringNote: {
+      title: "What happens if the checker stops?",
+      detail: "I kept the checker outside the order path. A Playwright scenario stops the service, checks that the shop still allows checkout, then restarts the service and checks the suggestions again.",
+      label: "Read the browser test",
+      link: "https://github.com/ShineBo/ecommerce/blob/main/tests/e2e/study-kit-lifecycle.spec.js",
+    },
+    learnings: [
+      "Keep optional features independent of essential customer actions.",
+      "Use a shared service contract to change one algorithm without changing the storefront.",
+      "Test service downtime and recovery alongside the usual checkout flow.",
+    ],
+  },
+  {
+    title: "Temperature Notifications",
+    slug: "temperature-notifications",
+    description: "One simulated sensor sends a reading every three seconds. RabbitMQ sends a copy to a terminal display and a separate file logger.",
+    year: "2026",
+    status: "Completed",
+    domains: ["services", "backend-data", "iot-embedded"],
+    context: "coursework",
+    relationship: "owner",
+    role: "Publisher, two subscribers and a local message broker",
+    techStack: ["Node.js", "RabbitMQ", "Docker Compose", "JavaScript", "amqplib"],
+    repositories: [{ label: "Messaging lab", owner: "ShineBo/temperature_sensor_rabbitmq", url: "https://github.com/ShineBo/temperature_sensor_rabbitmq" }],
+    overview: "I wanted the display and the log to receive the same reading. I used a fanout exchange with a separate temporary queue for each subscriber. This lets either subscriber join or leave without changing the publisher.",
+    contributions: [
+      "Generated timestamped temperature readings in Node.js.",
+      "Connected display and logging processes to separate RabbitMQ queues.",
+      "Ran the broker with Docker Compose and wrote one JSON record per line to the log.",
+    ],
+    learnings: [
+      "A queue shared between consumers distributes work. Separate queues let both subscribers receive each reading.",
+      "Temporary queues suit live displays. An offline logger misses readings until it reconnects.",
+    ],
+  },
+  {
+    title: "Redis Visit Counter",
+    slug: "redis-visit-counter",
+    description: "A three-container lab that separates serving a web page, counting visits and reading the current total.",
+    year: "2026",
+    status: "Completed",
+    domains: ["services", "backend-data"],
+    context: "coursework",
+    relationship: "owner",
+    role: "Extended a FastAPI lab with a read endpoint and container configuration",
+    techStack: ["FastAPI", "Redis", "Nginx", "Docker Compose", "Python"],
+    repositories: [{ label: "Container lab (L02)", owner: "ShineBo/L02", url: "https://github.com/ShineBo/L02" }],
+    dockerImages: ["l02"],
+    overview: "A page view updates the count, but a request to check the number should leave it unchanged. I extended a classroom example with a separate read endpoint and put the Python API behind an Nginx reverse proxy.",
+    contributions: [
+      "Added the /current endpoint and adjusted retries for Redis connection failures.",
+      "Configured Nginx to serve the static page and forward API calls.",
+      "Connected three services with Docker Compose and published the application image.",
+    ],
+    learnings: [
+      "Separate reads from requests that change state.",
+      "Trace a request through a reverse proxy, application container and Redis.",
+    ],
+  },
+  {
     title: "Portfolio Website",
     slug: "portfolio-website",
     description:
@@ -103,7 +228,7 @@ export const projects: Project[] = [
       },
     ],
     liveDemo: "https://portfolio-shinebobo.vercel.app",
-    featuredOrder: 3,
+    featuredOrder: 5,
     overview:
       "I built this portfolio as a central, maintainable record of my work rather than a single static landing page. Its content is stored separately from the interface so project evidence, skill context, and future case-study media can be updated without redesigning every page. I also use it to practise responsible AI-assisted development while keeping product decisions, review, validation, and final responsibility with me.",
     contributions: [
@@ -143,7 +268,7 @@ export const projects: Project[] = [
         url: "https://github.com/ShineBo/rems-backend-gp1",
       },
     ],
-    featuredOrder: 1,
+    featuredOrder: 3,
     overview:
       "REMS was a group exercise in separating a web client from a structured API. The prototype includes buyer and dealer registration and login, role-specific dashboards, and property listing workflows. It gave me hands-on exposure to coordinating changes across two TypeScript codebases.",
     contributions: [
@@ -178,7 +303,7 @@ export const projects: Project[] = [
           "https://github.com/Lin-Pyae/Movie-Recommendation/commits/main/?author=ShineBo",
       },
     ],
-    featuredOrder: 4,
+    featuredOrder: 6,
     overview:
       "This student project explores content-based movie recommendations using genre features and cosine-nearest-neighbour similarity. My eight public implementation commits span the model experiment, Flask integration, React result and detail flows, and a small Streamlit interface for testing the model.",
     contributions: [
@@ -212,7 +337,7 @@ export const projects: Project[] = [
         contributionUrl: "https://github.com/Lin-Pyae/cupidy/commits/master/?author=ShineBo",
       },
     ],
-    featuredOrder: 2,
+    featuredOrder: 4,
     overview:
       "Cupidy is a Python backend collaboration built around user profiles and matching. GitHub attributes 25 commits to my account, including implementation work and merges. I am presenting only the features that can be verified from my public commit history and merged pull request.",
     contributions: [
@@ -245,7 +370,7 @@ export const projects: Project[] = [
         url: "https://github.com/ShineBo/LAP_Final_Project",
       },
     ],
-    featuredOrder: 5,
+    featuredOrder: 7,
     overview:
       "Completed as a graded internship subject in my Computer Science degree at MIT, this supervised research prototype classifies five flower categories with a MobileNetV2 transfer-learning workflow. The repository includes training and prediction code, saved models, evaluation visualizations, and a Streamlit interface for trying an image. It represents practical academic internship experience.",
     contributions: [
@@ -278,7 +403,7 @@ export const projects: Project[] = [
         url: "https://github.com/ShineBo/IOT-project",
       },
     ],
-    featuredOrder: 6,
+    featuredOrder: 8,
     overview:
       "This Digital Engineering coursework prototype models an HVAC controller on an ESP32. It reads simulated DHT22 conditions, switches between COOL, HEAT, and IDLE states with hysteresis, and publishes data over MQTT. Wokwi and PlatformIO provide a repeatable environment without claiming a deployed physical system.",
     contributions: [
@@ -318,7 +443,7 @@ export const projects: Project[] = [
         url: "https://github.com/ShineBo/lap-portfolio-builder-platform-backend",
       },
     ],
-    featuredOrder: 7,
+    featuredOrder: 9,
     overview:
       "This LAP IV class project was designed to let students build and present portfolios. My verified work concentrated on the Express/MongoDB backend: account and profile flows, blog and comment operations, project endpoints, and Postman-based testing. The project is described as collaborative rather than as my own product.",
     contributions: [
@@ -351,7 +476,7 @@ export const projects: Project[] = [
         url: "https://github.com/ShineBo/MiniCafePOSProject",
       },
     ],
-    featuredOrder: 8,
+    featuredOrder: 10,
     overview:
       "Mini Cafe POS applies introductory web-programming and database concepts to a cafe scenario. The coursework system includes an admin login, menu CRUD with images and categories, an ordering flow, calculated totals, receipts, and order history.",
     contributions: [
@@ -692,6 +817,35 @@ export const projects: Project[] = [
 ]
 
 export const archiveProjects: ArchiveProject[] = [
+  {
+    title: "Finance & reimbursement services",
+    year: "2026",
+    context: "Coursework",
+    technology: "React · Express · gRPC · Protocol Buffers · Docker",
+    note: "In a guided lab, I followed a reimbursement request from a React form through Express to a gRPC service and published all three container images.",
+    dockerImages: ["his-finance-frontend", "his-finance-backend", "his-finance-reimbursement"],
+  },
+  {
+    title: "Clinic event notifications",
+    year: "2026",
+    context: "Coursework",
+    technology: "RabbitMQ · WebSockets · Prisma · PostgreSQL · React",
+    note: "Traced simulated registration and diagnosis events through a guided clinic system, from the message broker to live updates in the browser.",
+  },
+  {
+    title: "Student grades service",
+    year: "2026",
+    context: "Coursework",
+    technology: "Node.js · gRPC · Protocol Buffers · Python",
+    note: "Practised grading logic and defined client and server calls for adding scores, retrieving grades and summarizing results.",
+  },
+  {
+    title: "Books & Friends",
+    year: "2026",
+    context: "Coursework",
+    technology: "Requirements · Data modelling · Acceptance criteria",
+    note: "Drafted a specification for shared reading sessions, chapter progress and discussion. The design covers member permissions, a proposed Supabase data model and a test plan.",
+  },
   {
     title: "AI Class Notebooks",
     repository: "https://github.com/ShineBo/AI-class",

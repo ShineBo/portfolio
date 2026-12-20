@@ -1,10 +1,11 @@
 import Link from "next/link"
-import { ArrowUpRight, BriefcaseBusiness, Code2, FileText, Files, Mail } from "lucide-react"
+import { ArrowUpRight, BriefcaseBusiness, Code2, Container, FileText, Files, Mail } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
 
 const links = [
   { label: "GitHub", href: siteConfig.links.github, icon: Code2 },
+  { label: "Docker Hub", href: siteConfig.links.docker, icon: Container },
   { label: "LinkedIn", href: siteConfig.links.linkedin, icon: BriefcaseBusiness },
   { label: "Resume", href: siteConfig.documents.resume.href, icon: FileText },
   { label: "CV", href: siteConfig.documents.cv.href, icon: Files },
@@ -15,17 +16,17 @@ export function Footer() {
   return (
     <footer className="border-t border-border/60 bg-card/35">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-end">
           <div>
             <Link href="/" className="focus-ring inline-flex rounded-lg text-2xl font-bold tracking-[-0.04em]">
               {siteConfig.name}
             </Link>
             <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
-              A Computer Science graduate and Digital Engineering student building at the intersection of software, systems, people, and practical technology.
+              Computer Science graduate and Digital Engineering student at PSU Phuket, Thailand.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2 lg:justify-end">
             {links.map(({ label, href, icon: Icon }) => (
               <Link
                 key={label}

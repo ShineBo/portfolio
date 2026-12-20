@@ -9,10 +9,10 @@ import {
   Check,
   Code2,
   GitCommitHorizontal,
-  ImageIcon,
 } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
+import { DockerLinks } from "@/components/shared/docker-links"
 import { ProjectVisual } from "@/components/shared/project-visual"
 import { SectionContainer } from "@/components/shared/section-container"
 import { Badge } from "@/components/ui/badge"
@@ -58,7 +58,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <SectionContainer className="pb-10 sm:pb-14">
+      <SectionContainer className="pb-10 sm:pb-14 lg:pb-14">
         <Reveal>
           <Link
             href="/projects"
@@ -69,7 +69,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </Link>
         </Reveal>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:gap-16">
+        <div className="mt-8 grid gap-7 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-14">
           <Reveal delay={0.05}>
             <div className="flex flex-wrap gap-2">
               {project.domains.map((domain) => (
@@ -79,7 +79,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               ))}
               {isFeaturedProject(project) ? <Badge>Selected work</Badge> : null}
             </div>
-            <h1 className="mt-6 text-4xl leading-[1.02] font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 text-4xl leading-[1.05] font-semibold tracking-[-0.05em] sm:text-5xl lg:text-6xl [overflow-wrap:anywhere]">
               {project.title}
             </h1>
           </Reveal>
@@ -142,24 +142,32 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </Reveal>
       </SectionContainer>
 
-      <SectionContainer className="pt-0">
-        <Reveal>
-          <ProjectVisual
-            project={project}
-            label={false}
-            className="min-h-[22rem] rounded-[2rem] border border-border/70 sm:min-h-[30rem]"
-          />
-        </Reveal>
+      <SectionContainer className="pt-0 sm:pt-0 lg:pt-0">
+        {project.previewCaption && (
+          <figure className="mx-auto mb-12 max-w-4xl">
+            <ProjectVisual project={project} label={false} className="rounded-2xl border border-border" />
+            <figcaption className="mt-3 text-center text-sm text-muted-foreground">{project.previewCaption}</figcaption>
+          </figure>
+        )}
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:gap-20">
+        <div className="grid gap-9 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
           <Reveal>
             <p className="eyebrow-line text-xs font-bold uppercase tracking-[0.2em] text-primary">
               Project context
             </p>
             <h2 className="mt-5 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
-              What the project is—and is not.
+              How it works
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-foreground">{project.overview}</p>
+            {project.engineeringNote && (
+              <div className="mt-7 rounded-2xl border border-primary/20 bg-primary/5 p-6">
+                <h3 className="text-lg font-semibold tracking-tight">{project.engineeringNote.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.engineeringNote.detail}</p>
+                <a href={project.engineeringNote.link} target="_blank" rel="noreferrer" className="focus-ring mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                  {project.engineeringNote.label} <ArrowUpRight className="size-4" />
+                </a>
+              </div>
+            )}
           </Reveal>
 
           <Reveal delay={0.07}>
@@ -186,9 +194,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <BookOpenCheck className="size-5" />
               </span>
               <h2 className="mt-6 text-2xl font-bold tracking-[-0.035em]">What I learned</h2>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                These are learning outcomes from this project, not claims of professional mastery.
-              </p>
+              {project.slug === "temperature-notifications" && (
+                <ProjectVisual project={project} label={false} className="mt-5 rounded-xl" />
+              )}
             </div>
           </Reveal>
 
@@ -213,22 +221,24 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 Source & evidence
               </p>
               <h2 className="mt-5 text-3xl font-bold tracking-[-0.04em]">
-                Repositories and contribution history.
+                Explore the source
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-6 text-muted-foreground">
-              Repository ownership is shown explicitly. Contribution-history links filter the public commits attributed to my GitHub account.
-            </p>
+            {project.relationship === "external-contributor" && (
+              <p className="max-w-md text-sm leading-6 text-muted-foreground">
+                The commit links show my work in a shared repository.
+              </p>
+            )}
           </div>
 
-          <div className="mt-9 grid gap-4 md:grid-cols-2">
+          <div className="mt-7 grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
             {project.repositories.map((repository, index) => (
               <Reveal key={`${repository.owner}-${repository.label}`} delay={index * 0.05}>
                 <article className="h-full rounded-3xl border border-border/70 bg-card/55 p-6">
                   <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-primary">
                     {repository.label}
                   </p>
-                  <h3 className="mt-3 break-words text-lg font-bold tracking-tight">
+                  <h3 className="mt-3 [overflow-wrap:anywhere] text-lg font-bold tracking-tight">
                     {repository.owner}
                   </h3>
                   <div className="mt-6 flex flex-wrap gap-3">
@@ -240,7 +250,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       </Button>
                     ) : (
                       <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-                        <Code2 className="size-4" /> Source link temporarily unavailable
+                        <Code2 className="size-4" /> Case study only
                       </span>
                     )}
                     {repository.contributionUrl ? (
@@ -257,24 +267,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </div>
 
-        <div className="mt-20 border-t border-border/60 pt-14">
-          <div className="grid min-h-52 place-items-center rounded-3xl border border-dashed border-primary/30 bg-primary/5 p-8 text-center">
-            <div>
-              <ImageIcon className="mx-auto size-6 text-primary" />
-              <h2 className="mt-4 text-lg font-bold">Project media placeholder</h2>
-              <p className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
-                Screenshots, architecture notes, and process images can be added here as the case study is documented further.
-              </p>
-            </div>
-          </div>
-        </div>
+        {project.dockerImages && <DockerLinks images={project.dockerImages} />}
       </SectionContainer>
 
       <SectionContainer className="border-t border-border/60">
         <Link href={getProjectHref(nextProject)} className="focus-ring group block rounded-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Next project</p>
           <div className="mt-4 flex items-end justify-between gap-5">
-            <h2 className="text-3xl font-bold tracking-[-0.045em] sm:text-5xl">
+            <h2 className="text-2xl font-bold tracking-[-0.045em] sm:text-5xl [overflow-wrap:anywhere]">
               {nextProject.title}
             </h2>
             <span className="grid size-12 shrink-0 place-items-center rounded-full border border-border transition-all group-hover:translate-x-1 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">

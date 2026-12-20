@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, GitBranch, GitCommitHorizontal } from "lucide-react"
+import { ArrowUpRight, Container, GitCommitHorizontal } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { ProjectsGrid } from "@/components/projects/projects-grid"
+import { DockerLinks } from "@/components/shared/docker-links"
+import { siteConfig } from "@/config/site"
 import { PageHero } from "@/components/shared/page-hero"
 import { SectionContainer } from "@/components/shared/section-container"
 import { SectionHeading } from "@/components/shared/section-heading"
@@ -18,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "A transparent archive of personal projects, coursework, team builds, and public GitHub contributions by Shine Bo Bo.",
+    "Software projects by Shine Bo Bo, including file recovery, e-commerce, Docker services, academic research and contributions to shared repositories.",
 }
 
 const contributionProjects = projects.filter(
@@ -30,12 +32,12 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="Project archive"
-        title="Projects I’ve built—and helped build."
-        description="A transparent archive of personal work, coursework, team projects, and public GitHub contributions. Each detailed entry identifies the project context, repository owner, my role, and what I learned."
+        title="Software projects and labs"
+        description="Explore full-stack applications, service integration labs, research and team projects. Each case study explains my part and the engineering decisions behind the work."
       >
         <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground">
           <span>
-            <strong className="text-xl text-foreground">{documentedProjectCount}</strong> documented project groups
+            <strong className="text-xl text-foreground">{documentedProjectCount}</strong> projects & exercises
           </span>
           <span>
             <strong className="text-xl text-foreground">{projects.length}</strong> detailed case studies
@@ -44,31 +46,27 @@ export default function ProjectsPage() {
             <strong className="text-xl text-foreground">{contributionProjects.length}</strong> external contributions
           </span>
         </div>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-primary">
+          <a className="focus-ring inline-flex items-center gap-1 hover:underline" href="#labs">Labs &amp; exercises ↓</a>
+          <a className="focus-ring inline-flex items-center gap-1 hover:underline" href={siteConfig.links.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight className="size-4" /></a>
+          <a className="focus-ring inline-flex items-center gap-1 hover:underline" href={siteConfig.links.docker} target="_blank" rel="noreferrer"><Container className="size-4" /> Docker Hub <ArrowUpRight className="size-4" /></a>
+        </div>
       </PageHero>
 
-      <SectionContainer>
-        <Reveal>
-          <div className="mb-10 flex flex-col gap-4 rounded-3xl border border-primary/20 bg-primary/7 p-5 sm:flex-row sm:items-start sm:p-6">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
-              <GitBranch className="size-5" />
-            </span>
-            <div>
-              <h2 className="font-bold tracking-tight">How this archive was assembled</h2>
-              <p className="mt-2 max-w-4xl text-sm leading-6 text-muted-foreground">
-                Public GitHub repositories and attributed contribution history were reviewed in July 2026. Frontend and backend repositories for one system are grouped together; one empty repository and one fork-only repository are not presented as authored projects. Private or unlinked work cannot be verified here.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
+      <SectionContainer className="pt-8 sm:pt-10 lg:pt-10">
+        <h2 className="sr-only">Case studies</h2>
         <ProjectsGrid projects={projects} />
+        <details className="mt-8 text-sm leading-6 text-muted-foreground">
+          <summary className="focus-ring w-fit cursor-pointer font-medium text-foreground">How I count projects</summary>
+          <p className="mt-3 max-w-3xl">I group related repositories, prototypes and container images under one project. The total includes the case studies and learning archive, with contributions counted once. I left out an empty repository and a fork without original work. I reviewed my GitHub and Docker Hub listings in December 2026.</p>
+        </details>
       </SectionContainer>
 
       <SectionContainer className="border-t border-border/50">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Public collaboration"
-            title="Contributions, with ownership made clear."
+            title="Work in shared repositories"
             description="These repositories belong to other GitHub users. The summaries below are limited to work visible in commits and merged pull requests attributed to my account."
           />
           <Reveal delay={0.08}>
@@ -116,11 +114,11 @@ export default function ProjectsPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="border-t border-border/50">
+      <SectionContainer id="labs" className="border-t border-border/50">
         <SectionHeading
           eyebrow="Learning archive"
-          title="Smaller builds still count as part of the journey."
-          description="Course sandboxes, assignments, interface recreations, and early experiments are kept here without presenting them as equal in scope to the case studies above."
+          title="Labs and smaller exercises"
+          description="Guided labs, project specifications, interface studies and early experiments. Public code and container images are linked where available."
         />
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -144,20 +142,14 @@ export default function ProjectsPage() {
                     >
                       <ArrowUpRight className="size-4" />
                     </Link>
-                  ) : (
-                    <span
-                      title="Source link temporarily unavailable"
-                      className="grid size-9 place-items-center rounded-full border border-border/60 text-muted-foreground/50"
-                    >
-                      <GitBranch className="size-4" />
-                    </span>
-                  )}
+                  ) : null}
                 </div>
                 <h2 className="mt-5 text-lg font-bold tracking-[-0.025em]">{project.title}</h2>
                 <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{project.note}</p>
                 <p className="mt-5 border-t border-border/60 pt-4 font-mono text-[0.67rem] text-muted-foreground">
                   {project.technology}
                 </p>
+                {project.dockerImages && <DockerLinks images={project.dockerImages} />}
               </article>
             </Reveal>
           ))}

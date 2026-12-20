@@ -50,15 +50,15 @@ export function Navbar() {
       </a>
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label={`${siteConfig.name} — home`} onClick={() => setMenuOpen(false)} className="focus-ring group flex shrink-0 items-center gap-3 rounded-full">
-          <span className="grid size-9 place-items-center rounded-full bg-foreground text-xs font-bold tracking-tight text-background transition-transform duration-300 group-hover:rotate-6">
+          <span className="grid size-9 place-items-center rounded-xl bg-primary text-[.85rem] font-bold tracking-[-.055em] text-primary-foreground transition-transform duration-300 group-hover:rotate-6">
             SB
           </span>
-          <span className="hidden text-sm font-semibold tracking-[-0.02em] sm:block">
+          <span className="hidden text-base font-semibold tracking-[-0.04em] min-[400px]:block">
             {siteConfig.name}
           </span>
         </Link>
 
-        <nav className="hidden items-center rounded-full border border-border/70 bg-card/70 p-1 shadow-sm backdrop-blur lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
           {navItems.map((item) => {
             const active = pathname === item.href || (item.href === "/projects" && pathname.startsWith("/projects/"))
 
@@ -69,9 +69,9 @@ export function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "focus-ring rounded-full px-3.5 py-2 text-[0.78rem] font-medium transition-colors",
+                  "focus-ring rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-foreground text-background shadow-sm"
+                    ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -85,7 +85,7 @@ export function Navbar() {
           <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="sm" className="hidden sm:inline-flex" aria-label="Choose resume or CV">
+              <Button size="sm" className="inline-flex max-sm:px-2.5" aria-label="Choose resume or CV">
                 Resume / CV
                 <ChevronDown />
               </Button>

@@ -16,17 +16,17 @@ export function SectionHeading({
   return (
     <Reveal className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow ? (
-        <p className="eyebrow-line mb-5 text-xs font-bold uppercase tracking-[0.22em] text-primary">
+        <p className="eyebrow-line mb-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
           {eyebrow}
         </p>
       ) : null}
 
-      <h2 className="text-3xl font-bold tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+      <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
         {title}
       </h2>
 
       {description ? (
-        <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+        <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-7">
           {description}
         </p>
       ) : null}

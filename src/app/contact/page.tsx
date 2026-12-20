@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, BriefcaseBusiness, Code2, FileText, Files, Mail, MessageSquareText } from "lucide-react"
+import { ArrowUpRight, BriefcaseBusiness, Code2, Container, FileText, Files, Mail, MessageSquareText } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { InternshipAvailability } from "@/components/shared/internship-availability"
@@ -30,6 +30,13 @@ const contactMethods = [
     icon: Code2,
   },
   {
+    title: "Docker Hub",
+    description: "Find the images for Simple Shop, the reimbursement services lab and the FastAPI counter.",
+    href: siteConfig.links.docker,
+    label: "View public images",
+    icon: Container,
+  },
+  {
     title: "LinkedIn",
     description: "Connect professionally and follow my academic and career journey.",
     href: siteConfig.links.linkedin,
@@ -43,8 +50,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Get in touch"
-        title="Ready to contribute, take feedback, and keep improving."
-        description="I am open to software engineering, full-stack/backend, and adjacent Digital Engineering internships or suitable junior opportunities. I bring project experience, practical troubleshooting, cross-cultural collaboration, and the humility to learn from an experienced team."
+        title="Let’s talk about an internship"
+        description="I’m based in Phuket, Thailand and looking for a remote software internship alongside my studies. I’m interested in full-stack, backend and related Digital Engineering work, including suitable junior roles and the full-year PSU placement in 2027."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild size="lg">
@@ -93,7 +100,7 @@ export default function ContactPage() {
             </Reveal>
           ))}
 
-          <Reveal delay={0.06} className="h-full">
+          <Reveal delay={0.06} className="h-full md:col-span-2">
             <article className="glass-panel flex h-full flex-col rounded-3xl p-7 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">

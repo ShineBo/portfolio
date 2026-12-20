@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { RotateCcw } from "lucide-react"
+import { RotateCcw, Search } from "lucide-react"
 
 import { ProjectCard } from "@/components/shared/project-card"
 import { Button } from "@/components/ui/button"
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils"
 const focusFilters = [
   { id: "all", label: "All work" },
   { id: "web", label: "Web & APIs" },
+  { id: "services", label: "Services & containers" },
   { id: "ai-data", label: "AI & data" },
   { id: "iot-embedded", label: "IoT & embedded" },
   { id: "desktop-game", label: "Desktop & games" },
@@ -96,18 +97,24 @@ function FilterBar<T extends string>({
 export function ProjectsGrid({ projects }: { projects: Project[] }) {
   const [focusFilter, setFocusFilter] = useState<FocusFilter>("all")
   const [contextFilter, setContextFilter] = useState<ContextFilter>("all")
+  const [query, setQuery] = useState("")
+  const search = query.trim().toLowerCase()
   const reduceMotion = useReducedMotion()
   const visibleProjects = useMemo(
     () =>
       projects.filter(
         (project) =>
-          matchesFocus(project, focusFilter) && matchesContext(project, contextFilter)
+          matchesFocus(project, focusFilter) &&
+          matchesContext(project, contextFilter) &&
+          (!search || [project.title, project.description, project.role, ...project.techStack, ...project.repositories.flatMap(repo => [repo.label, repo.owner]), ...(project.dockerImages ?? [])]
+            .join(" ").toLowerCase().includes(search))
       ),
-    [contextFilter, focusFilter, projects]
+    [contextFilter, focusFilter, projects, search]
   )
-  const hasFilters = focusFilter !== "all" || contextFilter !== "all"
+  const hasFilters = query.length > 0 || focusFilter !== "all" || contextFilter !== "all"
 
   function resetFilters() {
+    setQuery("")
     setFocusFilter("all")
     setContextFilter("all")
   }
@@ -115,6 +122,12 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
   return (
     <>
       <div className="space-y-3 rounded-3xl border border-border/70 bg-card/45 p-4 sm:p-5">
+        <label className="mb-5 flex items-center gap-3 rounded-xl border bg-background px-4 text-muted-foreground focus-within:ring-2 focus-within:ring-ring">
+          <Search className="size-4 shrink-0" aria-hidden="true" />
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+            aria-controls="project-results" aria-label="Search case studies by project or technology"
+            placeholder="Search case studies" className="h-11 w-full min-w-0 text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm" />
+        </label>
         <FilterBar
           label="Focus"
           filters={focusFilters}
@@ -160,9 +173,9 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
 
       {visibleProjects.length === 0 ? (
         <div className="mt-10 rounded-3xl border border-dashed border-border p-10 text-center">
-          <p className="font-semibold">No case studies match both filters.</p>
+          <p className="font-semibold">No matching case studies</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Choose a broader focus or context to see more work.
+            Try another search or clear your filters.
           </p>
           <Button variant="outline" className="mt-5" onClick={resetFilters}>
             <RotateCcw aria-hidden="true" />

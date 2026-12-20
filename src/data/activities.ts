@@ -18,13 +18,25 @@ export type Activity = {
   credential?: Credential
 }
 
+export const activityHours = { recorded: 230, required: 100 } as const
+
 export const activityStats = [
-  { value: "230", label: "Recorded PSU activity hours" },
-  { value: "100", label: "Hours required for graduation" },
-  { value: "2.3×", label: "The standard requirement" },
+  { value: activityHours.recorded, label: "Recorded PSU activity hours" },
+  { value: activityHours.required, label: "Hours required for graduation" },
+  { value: `${(activityHours.recorded / activityHours.required).toFixed(1)}×`, label: "The standard requirement" },
 ]
 
 export const activities: Activity[] = [
+  {
+    title: "Committee Member, Media & Communication Department",
+    organization: "AUS Fellows Society (AFS)",
+    category: "International Committee",
+    period: "2026 – Present",
+    description:
+      "After representing PSU Phuket at the Asian Undergraduate Symposium in Singapore, I joined the Media & Communication Department of the AUS Fellows Society.",
+    highlights: [],
+    featured: true,
+  },
   {
     title: "PSU Delegate — Asian Undergraduate Symposium 2026",
     organization: "NUS College · ASEAN University Network Summer Camp",
@@ -172,3 +184,7 @@ export const activities: Activity[] = [
     ],
   },
 ]
+
+export const featuredActivities = activities
+  .filter((item) => item.featured)
+  .sort((a, b) => Number(b.category === "Student Leadership") - Number(a.category === "Student Leadership"))

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, BriefcaseBusiness, Code2, Mail } from "lucide-react"
+import { ArrowRight, BriefcaseBusiness, Code2, Container, Mail } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { InternshipAvailability } from "@/components/shared/internship-availability"
@@ -19,8 +19,8 @@ export function ContactCtaSection() {
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
               <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-background/60">{careerAvailability.status}</p>
-              <h2 className="text-4xl font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-                Looking for a thoughtful early-career software builder?
+              <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-5xl">
+                Let’s talk about your team.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-background/65 sm:text-lg">
                 {careerAvailability.opportunities}
@@ -43,6 +43,9 @@ export function ContactCtaSection() {
             </Link>
             <Link href={siteConfig.links.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-background">
               <Code2 className="size-4" /> GitHub
+            </Link>
+            <Link href={siteConfig.links.docker} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-background">
+              <Container className="size-4" /> Docker Hub
             </Link>
             <Link href={siteConfig.links.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-background">
               <BriefcaseBusiness className="size-4" /> LinkedIn

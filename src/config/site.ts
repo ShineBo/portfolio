@@ -4,12 +4,13 @@ export const siteConfig = {
   name: "Shine Bo Bo",
   title: "Shine Bo Bo — Software & Digital Engineering",
   description:
-    "Shine Bo Bo, Computer Science graduate and Digital Engineering student seeking remote software internships. Explore full-stack and backend projects, academic research, leadership, and the planned PSU internship in 2027.",
+    "Shine Bo Bo, Computer Science graduate and Digital Engineering student at PSU Phuket seeking remote internships. Explore full-stack projects, Docker services, software testing, research and student leadership.",
   url: "https://portfolio-shinebobo.vercel.app",
   email: "shinebobo648@gmail.com",
   availability: careerAvailability.status,
   links: {
     github: "https://github.com/ShineBo",
+    docker: "https://hub.docker.com/u/shinebo",
     linkedin: "https://www.linkedin.com/in/s02bb/",
   },
   documents: {
@@ -36,6 +37,8 @@ export const siteConfig = {
     "Junior Software Developer",
     "Full-Stack Developer",
     "Backend Developer",
+    "Software Testing",
+    "Docker Compose",
     "Digital Engineering Intern",
     "AI-Assisted and Agentic Development",
     "Web Developer",

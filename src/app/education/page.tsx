@@ -19,16 +19,16 @@ export default function EducationPage() {
     <>
       <PageHero
         eyebrow="Education"
-        title="Liberal-arts breadth. Computer-science depth. Engineering in practice."
-        description="My academic path began with a human-centred Computer Science education and continues through project-based Digital Engineering, where I am developing a stronger software engineering focus while retaining breadth across systems, networks, security, hardware, and IoT."
+        title="Computer Science and Digital Engineering"
+        description="I completed Year 3, Semester 1 at PSU Phuket. My Software Engineering module covered requirements, architecture and verification, building on my Computer Science degree in Myanmar."
       />
 
       <SectionContainer>
         <div className="relative mx-auto max-w-6xl space-y-8 before:absolute before:top-8 before:bottom-8 before:left-6 before:w-px before:bg-border sm:before:left-8">
-          {education.map((item, index) => (
+          {education.slice().reverse().map((item, index) => (
             <Reveal key={item.degree} delay={index * 0.08}>
-              <article className="glass-panel relative rounded-3xl p-6 pl-16 sm:p-10 sm:pl-24">
-                <span className="absolute top-7 left-2.5 z-10 grid size-11 place-items-center rounded-2xl border-4 border-background bg-primary text-primary-foreground shadow-sm sm:top-10 sm:left-3">
+              <article className="glass-panel relative rounded-3xl p-5 sm:p-10 sm:pl-24">
+                <span className="absolute top-7 left-2.5 z-10 hidden size-11 sm:grid place-items-center rounded-2xl border-4 border-background bg-primary text-primary-foreground shadow-sm sm:top-10 sm:left-3">
                   <GraduationCap className="size-4" />
                 </span>
 
@@ -51,7 +51,7 @@ export default function EducationPage() {
                   </div>
                   {item.gpa ? (
                     <div className="w-fit rounded-2xl border border-primary/15 bg-primary/8 px-5 py-3 text-center">
-                      <p className="font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">GPA</p>
+                      <p className="font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">GPA {item.gpaPeriod}</p>
                       <p className="mt-1 text-xl font-bold">{item.gpa}</p>
                     </div>
                   ) : null}
@@ -87,6 +87,12 @@ export default function EducationPage() {
                     </span>
                   </Link>
                 ) : null}
+
+                {item.project && (
+                  <Link href={`/projects/${item.project.slug}`} className="focus-ring mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                    {item.project.label} <ArrowUpRight className="size-4 shrink-0" />
+                  </Link>
+                )}
 
                 <div className="mt-8 border-t border-border/60 pt-7">
                   <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-foreground">

@@ -1,22 +1,20 @@
 import Link from "next/link"
-import { ArrowUpRight, BadgeCheck, Globe2, Sparkles, Users } from "lucide-react"
+import { ArrowUpRight, BadgeCheck, Globe2, Megaphone, Sparkles, Users } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { SectionContainer } from "@/components/shared/section-container"
 import { SectionHeading } from "@/components/shared/section-heading"
-import { activities } from "@/data/activities"
+import { activityHours, featuredActivities } from "@/data/activities"
 
 const icons: Record<string, typeof Globe2> = {
+  "International Committee": Megaphone,
   "International Program": Globe2,
   "Student Leadership": Users,
   "Global Project-Based Learning": Sparkles,
 }
 
 export function ActivitiesSection() {
-  const selectedActivities = activities
-    .filter((item) => item.featured)
-    .sort((a, b) => Number(b.category === "Student Leadership") - Number(a.category === "Student Leadership"))
-    .slice(0, 3)
+  const selectedActivities = featuredActivities.slice(0, 3)
 
   return (
     <SectionContainer className="border-t border-border/50">
@@ -24,8 +22,8 @@ export function ActivitiesSection() {
         <div>
           <SectionHeading
             eyebrow="Leadership & activities"
-            title="Where my people skills become visible."
-            description="Leading the PSU Phuket International Student Club, joining international programs, and completing 230 recorded activity hours have strengthened how I listen, include others, coordinate, adapt, and contribute."
+            title="Beyond the classroom"
+            description={`I’ve recorded ${activityHours.recorded} hours of activities at PSU Phuket. I’ve also worked with students across Asia through exchanges in Tokyo, Singapore and Phuket.`}
           />
           <Reveal delay={0.08}>
             <Link href="/activities" className="focus-ring mt-8 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-primary hover:text-foreground">
@@ -46,9 +44,10 @@ export function ActivitiesSection() {
                   </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-bold tracking-tight">{item.title}</h3>
+                      <h3 className="font-bold tracking-tight">{item.organization}</h3>
                       <span className="font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">{item.category}</span>
                     </div>
+                    <p className="mt-2 text-sm font-medium text-primary">{item.title}</p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
                     {item.credential ? (
                       <a href={item.credential.url} target="_blank" rel="noopener noreferrer" className="focus-ring mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full text-xs font-semibold text-primary hover:text-foreground">

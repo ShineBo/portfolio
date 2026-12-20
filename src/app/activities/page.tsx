@@ -8,6 +8,7 @@ import {
   Globe2,
   HeartHandshake,
   MapPin,
+  Megaphone,
   Mic2,
   Palette,
   Sparkles,
@@ -20,7 +21,7 @@ import { PageHero } from "@/components/shared/page-hero"
 import { SectionContainer } from "@/components/shared/section-container"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { Badge } from "@/components/ui/badge"
-import { activities, activityStats, type Activity } from "@/data/activities"
+import { activities, activityHours, activityStats, featuredActivities, type Activity } from "@/data/activities"
 
 export const metadata: Metadata = {
   title: "Activities & Leadership",
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 }
 
 const activityIcons: Record<string, typeof Globe2> = {
+  "International Committee": Megaphone,
   "International Program": Globe2,
   "Student Leadership": Users,
   "Global Project-Based Learning": Sparkles,
@@ -62,14 +64,14 @@ function ActivityCard({ item, index }: { item: Activity; index: number }) {
         ) : null}
 
         <p className="mt-5 text-sm leading-6 text-muted-foreground">{item.description}</p>
-        <ul className="mt-6 space-y-3 border-t border-border/60 pt-5">
+        {item.highlights.length > 0 && <ul className="mt-6 space-y-3 border-t border-border/60 pt-5">
           {item.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-2.5 text-sm leading-6 text-muted-foreground">
               <Check className="mt-1 size-4 shrink-0 text-primary" />
               <span>{highlight}</span>
             </li>
           ))}
-        </ul>
+        </ul>}
 
         {item.credential ? (
           <a href={`#${item.credential.id}`} className="focus-ring mt-6 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-primary hover:text-foreground">
@@ -100,17 +102,14 @@ function ActivityCard({ item, index }: { item: Activity; index: number }) {
 }
 
 export default function ActivitiesPage() {
-  const featuredActivities = activities
-    .filter((item) => item.featured)
-    .sort((a, b) => Number(b.category === "Student Leadership") - Number(a.category === "Student Leadership"))
   const communityActivities = activities.filter((item) => !item.featured)
 
   return (
     <>
       <PageHero
         eyebrow="Activities & leadership"
-        title="Where leadership and people skills become visible."
-        description="As President of the PSU Phuket International Student Club, I listen, represent others, coordinate across stakeholders, include different perspectives, and follow through. International programs and community work extend those skills across cultures and contexts."
+        title="Student leadership and community work"
+        description="I lead the PSU Phuket International Student Club and serve on the Media & Communication Department committee of the AUS Fellows Society. Both roles connect me with students across cultures."
       >
         <div className="grid w-full max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-border/70 bg-card/55 backdrop-blur">
           {activityStats.map((stat) => (
@@ -125,19 +124,21 @@ export default function ActivitiesPage() {
       <SectionContainer>
         <SectionHeading
           eyebrow="Key highlights"
-          title="Lead with inclusion. Contribute across cultures."
-          description="These experiences show the communication, facilitation, adaptability, empathy, and ownership I would bring to an early-career software team alongside my technical foundation."
+          title="On campus and across Asia"
+          description="From organising student activities in Phuket to working with peers in Singapore and Tokyo, I’ve learned to listen, bring different perspectives together and follow through on shared plans."
         />
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {featuredActivities.map((item, index) => (
-            <ActivityCard key={`${item.title}-${item.period}`} item={item} index={index} />
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          {featuredActivities.map((item, index) => item.credential ? (
+            <div key={item.credential.id} className="grid gap-5 lg:col-span-2 lg:grid-cols-2">
+              <ActivityCard item={item} index={index} />
+              <div id={item.credential.id} className="self-start">
+                <CredentialCard credential={item.credential} />
+              </div>
+            </div>
+          ) : (
+            <ActivityCard key={item.title} item={item} index={index} />
           ))}
         </div>
-        {featuredActivities.map((item) => item.credential ? (
-          <div key={item.credential.id} id={item.credential.id} className="mt-8 scroll-mt-24">
-            <CredentialCard credential={item.credential} />
-          </div>
-        ) : null)}
       </SectionContainer>
 
       <SectionContainer className="border-t border-border/50">
@@ -154,9 +155,9 @@ export default function ActivitiesPage() {
 
         <Reveal className="mt-10 rounded-3xl border border-primary/20 bg-primary/6 p-7 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9">
           <div>
-            <p className="text-lg font-bold tracking-tight">230 recorded activity hours</p>
+            <p className="text-lg font-bold tracking-tight">{activityHours.recorded} recorded activity hours</p>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-              That is more than twice Prince of Songkla University’s 100-hour undergraduate graduation requirement—and it does not include every informal community contribution.
+              PSU requires {activityHours.required} hours for graduation. These records cover campus activities and exclude some of my informal community work.
             </p>
           </div>
           <Link

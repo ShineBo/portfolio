@@ -16,7 +16,7 @@ export function ExperienceSection() {
       <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           eyebrow="Experience"
-          title="Different settings, transferable engineering habits."
+          title="Research and practical experience"
           description="Research, customer work, PC building, resale, and event delivery have strengthened how I clarify needs, compare trade-offs, test, troubleshoot, communicate, and follow through."
         />
         <Link

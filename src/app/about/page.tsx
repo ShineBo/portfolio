@@ -29,7 +29,7 @@ const profileCards = [
   },
   {
     title: "Leadership across cultures",
-    description: "Student leadership and international programs have strengthened how I listen, collaborate, adapt, and take responsibility across cultures.",
+    description: "I lead the PSU Phuket International Student Club and serve as a committee member in the Media & Communication Department of the AUS Fellows Society. Both roles build on my experience in international programs.",
     icon: Users,
   },
 ]
@@ -48,21 +48,21 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About me"
-        title="A software builder shaped by systems, people, and practice."
-        description="I bring together Computer Science, a Software Engineering focus within Digital Engineering, liberal-arts perspective, hands-on hardware, and international student leadership—and I am ready to grow inside a real product or engineering team."
+        title="From building PCs to building software"
+        description="My first questions when building a PC were what the person needed and what could go wrong. I ask the same questions when designing an API, testing a checkout flow or deciding how a file should be shared."
       />
 
       <SectionContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
-          <Reveal className="relative mx-auto lg:mx-0">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
+          <Reveal className="relative mx-auto w-full max-w-[min(82%,17rem)] sm:max-w-[315px] lg:mx-0">
             <div className="absolute -inset-4 -z-10 -rotate-3 rounded-[2.25rem] border border-primary/15 bg-primary/6" />
-            <div className="glass-panel relative h-90 w-67.5 overflow-hidden rounded-[2rem] p-2 sm:h-105 sm:w-78.75">
+            <div className="glass-panel relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] p-2">
               <div className="relative h-full w-full overflow-hidden rounded-[1.45rem]">
                 <Image
                   src="/images/profile.jpg"
                   alt="Portrait of Shine Bo Bo"
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 640px) 270px, 315px"
                   className="object-cover object-top"
                 />
@@ -73,8 +73,8 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               eyebrow="My story"
-              title="I like understanding how the pieces—and people—connect."
-              description="I graduated in Computer Science from the Myanmar Institute of Theology’s Liberal Arts Program and now study Digital Engineering at Prince of Songkla University, Phuket Campus. My software engineering direction builds on earlier software study while Digital Engineering expands how I think about systems, networks, hardware, and real-world constraints."
+              title="Two degrees and a focus on software"
+              description="I graduated in Computer Science from the Myanmar Institute of Theology’s Liberal Arts Program and now study Digital Engineering at Prince of Songkla University, Phuket Campus. In Year 3, Semester 1, I completed the Software Engineering module and built a file-sharing system. I had to decide how to handle edits, permissions and recovery, then write tests for those decisions."
             />
             <Reveal delay={0.08}>
               <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
@@ -110,10 +110,10 @@ export default function AboutPage() {
       </SectionContainer>
 
       <SectionContainer className="border-t border-border/50">
-        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <SectionHeading
             eyebrow="Software engineering direction"
-            title="Growing toward real product responsibility."
+            title="What I want to learn on a team"
             description="These are the areas I am deliberately strengthening through coursework, projects, customer experience, leadership, and collaboration."
           />
 

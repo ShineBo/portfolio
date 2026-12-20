@@ -30,7 +30,7 @@ export default function ExperiencePage() {
     <>
       <PageHero
         eyebrow="Experience"
-        title="Technical curiosity, grounded by responsibility."
+        title="Research, freelance work and event logistics"
         description="Research, customer work, PC building and resale, family-business operations, and event delivery have strengthened how I understand needs, compare trade-offs, test, troubleshoot, communicate, and follow through."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -58,7 +58,7 @@ export default function ExperiencePage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {transferableStrengths.map((strength) => (
-              <Badge key={strength} variant="secondary">{strength}</Badge>
+              <Badge key={strength} variant="secondary" className="h-auto max-w-full whitespace-normal py-1 text-left">{strength}</Badge>
             ))}
           </div>
         </Reveal>

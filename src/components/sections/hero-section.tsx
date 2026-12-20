@@ -1,127 +1,90 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDownRight, ArrowRight, Code2, Sparkles } from "lucide-react"
+import { ArrowDown, ArrowUpRight, BriefcaseBusiness, Code2, Container, Mail, MapPin } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
-import { InternshipAvailability } from "@/components/shared/internship-availability"
 import { SectionContainer } from "@/components/shared/section-container"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
-import { documentedProjectCount } from "@/data/projects"
 
-const heroStats = [
-  { value: `${documentedProjectCount}`, label: "Projects documented" },
-  { value: "230", label: "Recorded activity hours" },
-  { value: "4.00/4.00", label: "Current GPA" },
+const profiles = [
+  { label: "GitHub", href: siteConfig.links.github, icon: Code2 },
+  { label: "Docker Hub", href: siteConfig.links.docker, icon: Container },
+  { label: "LinkedIn", href: siteConfig.links.linkedin, icon: BriefcaseBusiness },
 ]
+
+function Portrait() {
+  return (
+    <div className="relative isolate mx-auto aspect-square w-[76%] max-w-[340px]">
+      <svg className="portrait-orbit pointer-events-none absolute -inset-[27%] -z-10 w-[154%] text-primary" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        {Array.from({ length: 23 }, (_, index) => (
+          <ellipse key={index} cx="250" cy="250" rx="240" ry="177" transform={`rotate(${index * 3.4 - 67} 250 250)`} stroke="currentColor" opacity={0.16 + index / 120} strokeWidth=".85" />
+        ))}
+        <circle cx="250" cy="250" r="209" stroke="currentColor" strokeDasharray="2 6" opacity=".48" />
+        <circle cx="120" cy="86" r="5" fill="currentColor" />
+        <circle cx="452" cy="304" r="6" fill="currentColor" />
+        <path d="M81 343q0 20 20 20-20 0-20 20 0-20-20-20 20 0 20-20M409 85q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14" fill="currentColor" />
+      </svg>
+      <div className="absolute inset-0 overflow-hidden rounded-full border-[6px] border-background bg-secondary shadow-[0_22px_65px_-30px_#1147aa70] ring-1 ring-primary/20">
+        <Image
+          src="/images/profile.jpg"
+          alt="Shine Bo Bo"
+          fill
+          preload
+          sizes="(min-width: 768px) 340px, 220px"
+          className="object-cover object-top"
+        />
+      </div>
+    </div>
+  )
+}
 
 export function HeroSection() {
   return (
-    <SectionContainer className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden py-12 sm:py-16 lg:py-16">
-      <div className="absolute top-16 right-[8%] -z-10 size-64 rounded-full bg-primary/10 blur-3xl" />
-
-      <div className="grid w-full gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-start xl:gap-20">
-        <div className="max-w-4xl">
-          <Reveal>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/6 px-3.5 py-2 text-xs font-semibold text-primary shadow-sm">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              {siteConfig.availability}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <p className="eyebrow-line mb-5 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              Software · Systems · Engineering
-            </p>
-            <h1 className="max-w-4xl text-[clamp(2.75rem,5.2vw,4.6rem)] leading-[1.04] font-bold tracking-[-0.055em]">
-              I build useful software and{" "}
-              <span className="text-primary">practical digital systems.</span>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-7">
-              I&apos;m <strong className="font-semibold text-foreground">Shine Bo Bo</strong>,
-              a Computer Science graduate and third-year Digital Engineering student focused on
-              software engineering. I bring project experience across full-stack development, AI/ML,
-              connected systems, and practical hardware, supported by cross-cultural teamwork and leadership.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.18} className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <Link href="/projects">
-                Explore my work
-                <ArrowRight />
-              </Link>
+    <div className="intro-surface relative overflow-hidden">
+      <SectionContainer className="relative grid items-center gap-y-10 py-12 sm:py-16 md:grid-cols-[1.2fr_1fr] md:gap-x-8 md:py-16 lg:py-18">
+        <Reveal className="relative z-10">
+          <Link href="/contact#internship-availability" className="focus-ring group inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-medium">
+            <span className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
+            {siteConfig.availability}
+            <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <h1 className="mt-6 text-[clamp(2.8rem,8.1vw,6.6rem)] leading-[1.04] font-semibold tracking-[-0.060em] max-md:text-[clamp(2.8rem,13vw,5.5rem)]">
+            Shine Bo Bo<span className="text-primary">.</span>
+          </h1>
+          <p className="mt-2 text-[clamp(1.13rem,2.25vw,1.9rem)] font-medium tracking-[-0.038em] text-primary">
+            Full-stack &amp; backend development
+          </p>
+          <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted-foreground lg:text-lg">
+            I’m a Computer Science graduate and third-year Digital Engineering student at PSU Phuket.
+            I build web applications and test what happens when people edit the same file or a service goes offline.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="max-sm:h-11 max-sm:px-4 max-sm:text-sm">
+              <Link href="#featured-work">View projects <ArrowDown /></Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href={siteConfig.links.github} target="_blank" rel="noreferrer">
-                <Code2 />
-                GitHub
-              </Link>
+            <Button asChild size="lg" variant="outline" className="max-sm:h-11 max-sm:px-4 max-sm:text-sm">
+              <Link href="/contact"><Mail /> Get in touch</Link>
             </Button>
-          </Reveal>
-
-          <Reveal delay={0.21} className="mt-8 max-w-2xl">
-            <InternshipAvailability compact />
-            <Link href="/contact#internship-availability" className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded text-xs font-semibold text-primary hover:underline">
-              Discuss timing and fit
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.24} className="mt-8 grid max-w-2xl grid-cols-3 gap-3 border-t border-border/70 pt-6">
-            {heroStats.map((stat) => (
-              <div key={stat.label}>
-                <p className="text-xl font-bold tracking-tight sm:text-2xl">{stat.value}</p>
-                <p className="mt-1 text-[0.68rem] leading-4 text-muted-foreground sm:text-xs">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.12} className="relative mx-auto w-full max-w-sm lg:mt-20 lg:mr-0">
-          <div className="absolute -inset-5 -z-10 rotate-3 rounded-[2.5rem] border border-primary/15 bg-primary/6" />
-          <div className="glass-panel relative overflow-hidden rounded-[2rem] p-3">
-            <div className="relative mx-auto h-90 w-full overflow-hidden rounded-[1.45rem] bg-muted sm:h-105">
-              <Image
-                src="/images/profile.jpg"
-                alt="Portrait of Shine Bo Bo"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 380px"
-                className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/45 to-transparent" />
-              <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3 text-white">
-                <div>
-                  <p className="text-lg font-bold tracking-tight">Shine Bo Bo</p>
-                  <p className="text-xs text-white/75">Software &amp; digital engineering student</p>
-                </div>
-                <span className="grid size-10 place-items-center rounded-full bg-white/15 backdrop-blur">
-                  <Sparkles className="size-4" />
-                </span>
-              </div>
-            </div>
           </div>
-
-          <div className="animate-float-slow glass-panel absolute -right-3 -bottom-6 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex lg:-right-7">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
-              <ArrowDownRight className="size-4" />
-            </span>
-            <div>
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Currently</p>
-              <p className="text-sm font-semibold">Software engineering · digital systems</p>
-            </div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] font-medium text-muted-foreground">
+            {profiles.map(({ label, href, icon: Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className="focus-ring inline-flex min-h-9 items-center gap-2 rounded-sm transition-colors hover:text-primary">
+                <Icon aria-hidden="true" className="size-4" />{label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </div>
         </Reveal>
-      </div>
-    </SectionContainer>
+        <Reveal delay={0.08} className="relative mx-auto w-full max-w-[28rem] md:mt-8">
+          <div className="mx-auto max-w-[16rem] md:max-w-none">
+            <Portrait />
+          </div>
+          <p className="mt-14 flex items-center justify-center gap-2 text-sm font-medium tracking-tight text-muted-foreground md:mt-[5.4rem]">
+            <MapPin aria-hidden="true" className="size-4 text-primary" /> Phuket, Thailand
+          </p>
+        </Reveal>
+      </SectionContainer>
+    </div>
   )
 }

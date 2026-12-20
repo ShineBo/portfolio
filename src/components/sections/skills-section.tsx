@@ -9,35 +9,35 @@ const capabilities = [
   {
     number: "01",
     title: "Software engineering practice",
-    description: "Build on prior Computer Science study by understanding needs, structuring maintainable solutions, testing behaviour, and documenting decisions.",
-    tools: "Problem framing · Design · Quality",
+    description: "I turned sharing requirements into a design and tested how file revisions, access rules and recovery work together.",
+    tools: "Requirements · Playwright · GitHub Actions",
     icon: Layers3,
   },
   {
     number: "02",
-    title: "Full-stack project practice",
-    description: "Used component-based interfaces, APIs, authentication, and databases across personal, coursework, and team builds.",
-    tools: "React · Next.js · Node.js · SQL",
+    title: "Full-stack development",
+    description: "I connected web interfaces, authentication and databases, then added a gRPC service to a store without making checkout depend on it.",
+    tools: "React · Next.js · Node.js · SQL · Docker",
     icon: Code2,
   },
   {
     number: "03",
     title: "Responsible AI-assisted & agentic development",
-    description: "Use AI tools and coding agents for scoped exploration and implementation, then review the changes and validate them with automated checks and visual testing.",
+    description: "I give coding agents a specific task, review the changes and check the result with automated tests and a visual walkthrough.",
     tools: "Agentic workflow · Human review · Checks",
     icon: BrainCircuit,
   },
   {
     number: "04",
     title: "Systems thinking & troubleshooting",
-    description: "Connect software debugging with coursework in systems and practical experience assessing compatibility, diagnosing hardware, and supporting customers.",
+    description: "Building PCs taught me to check compatibility, isolate faults and explain trade-offs to customers. I use the same approach when debugging software.",
     tools: "Debugging · Trade-offs · Verification",
     icon: Cpu,
   },
   {
     number: "05",
     title: "Communication & collaborative delivery",
-    description: "Bring active listening, cross-cultural teamwork, adaptability, and follow-through from leadership, customer work, research, and international programs.",
+    description: "As a student club president and an AUS Fellows Society committee member, I work with students from different backgrounds and listen for what they need.",
     tools: "Listen · Coordinate · Follow through",
     icon: MessagesSquare,
   },
@@ -50,8 +50,8 @@ export function SkillsSection() {
         <div>
           <SectionHeading
             eyebrow="Skills in practice"
-            title="Technical foundations, software habits, and people skills."
-            description="I learn by building, reviewing, and improving. The evidence comes from student projects, practical responsibilities, and collaborative work—not a claim of professional fluency."
+            title="How I work"
+            description="My experience spans coursework, software projects and research in AI and machine learning, alongside practical work with PC hardware and customers."
           />
           <Reveal delay={0.08}>
             <Link

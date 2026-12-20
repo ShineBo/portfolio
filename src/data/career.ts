@@ -17,10 +17,10 @@ export const careerAvailability = {
     {
       id: "curriculum",
       timing: "2027",
-      title: "PSU curriculum internship",
-      shortDescription: "Full-year Year 4 placement",
+      title: "PSU internship",
+      shortDescription: "Full year after Year 3",
       description:
-        "A full-year internship is required in Year 4. My third year is expected to finish around May 2027; the placement will follow, with exact dates subject to PSU confirmation.",
+        "PSU requires a full year of internship experience in Year 4. I expect to finish Year 3 around May 2027 and start the placement afterward, subject to PSU confirmation.",
     },
     {
       id: "graduation",
