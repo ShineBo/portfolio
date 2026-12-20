@@ -1,0 +1,26 @@
+# Exclude private material even when deploying locally with the Vercel CLI.
+/.github/modernize/
+/.vscode/
+**/.DS_Store
+/.private/
+/private/
+/CAREER_DOCUMENTS_GUIDE.md
+/CONTENT_GUIDE.md
+/output/
+/tmp/
+/scripts/generate_*.py
+/requirements.txt
+/.venv/
+**/__pycache__/
+**/.env*
+**/.npmrc
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.kdbx
+**/*.docx
+**/*.pdf
+!public/resume.pdf
+!public/cv.pdf

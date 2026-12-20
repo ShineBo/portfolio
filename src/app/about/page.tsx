@@ -18,13 +18,13 @@ export const metadata: Metadata = {
 
 const profileCards = [
   {
-    title: "Software with human context",
-    description: "Computer Science and software engineering study help me understand how systems work; liberal arts keeps people, ethics, and context part of the decision.",
+    title: "People and technology",
+    description: "Studying computer science alongside ethics and social sciences taught me to ask who a design helps and who might find it hard to use.",
     icon: Braces,
   },
   {
-    title: "Engineering & hardware perspective",
-    description: "Digital Engineering, networking, IoT, and hands-on PC building help me connect code with the systems and hardware underneath it.",
+    title: "Software and hardware",
+    description: "Building PCs and studying networks and connected devices have made me curious about how software behaves on the hardware people use.",
     icon: Compass,
   },
   {
@@ -49,7 +49,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About me"
         title="From building PCs to building software"
-        description="My first questions when building a PC were what the person needed and what could go wrong. I ask the same questions when designing an API, testing a checkout flow or deciding how a file should be shared."
+        description="When I built PCs for customers, I started by asking what they wanted to do with their computer. I still start there when I build software."
       />
 
       <SectionContainer>
@@ -73,12 +73,12 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               eyebrow="My story"
-              title="Two degrees and a focus on software"
-              description="I graduated in Computer Science from the Myanmar Institute of Theology’s Liberal Arts Program and now study Digital Engineering at Prince of Songkla University, Phuket Campus. In Year 3, Semester 1, I completed the Software Engineering module and built a file-sharing system. I had to decide how to handle edits, permissions and recovery, then write tests for those decisions."
+              title="Why I chose software engineering"
+              description="I earned my Computer Science degree through the Liberal Arts Program at the Myanmar Institute of Theology. I’m now studying Digital Engineering at Prince of Songkla University, Phuket Campus. I chose software engineering because I enjoy working out what people need and turning those ideas into applications they can use."
             />
             <Reveal delay={0.08}>
               <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-                I learn by building and by taking responsibility. Software projects have taught me to debug and iterate; freelance PC and camera-equipment work taught me to listen to customer needs; research taught me to evaluate evidence; and leadership and international programs taught me to work across cultures. Together with community, gender-equality, and youth mental-health activities, those experiences shaped my interest in people-centred technology and small, practical contributions to positive local impact. I am early in my career, honest about what I am still learning, and serious about doing useful work well.
+                I’m especially interested in full-stack and backend development. My work on student projects and in research has taught me to test my assumptions and learn from teammates. Outside the classroom, student leadership and community work have shaped my interest in inclusion, sustainability and mental health.
               </p>
               <Button asChild className="mt-8">
                 <Link href="/projects">
@@ -114,7 +114,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Software engineering direction"
             title="What I want to learn on a team"
-            description="These are the areas I am deliberately strengthening through coursework, projects, customer experience, leadership, and collaboration."
+            description="I want to learn how engineers work together, from the first conversation with a user to supporting the software after release."
           />
 
           <Reveal>

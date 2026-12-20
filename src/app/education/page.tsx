@@ -20,7 +20,7 @@ export default function EducationPage() {
       <PageHero
         eyebrow="Education"
         title="Computer Science and Digital Engineering"
-        description="I completed Year 3, Semester 1 at PSU Phuket. My Software Engineering module covered requirements, architecture and verification, building on my Computer Science degree in Myanmar."
+        description="My Computer Science degree in Myanmar combined programming with liberal arts. I now study Digital Engineering in Thailand, with a focus on software engineering."
       />
 
       <SectionContainer>
@@ -87,12 +87,6 @@ export default function EducationPage() {
                     </span>
                   </Link>
                 ) : null}
-
-                {item.project && (
-                  <Link href={`/projects/${item.project.slug}`} className="focus-ring mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-                    {item.project.label} <ArrowUpRight className="size-4 shrink-0" />
-                  </Link>
-                )}
 
                 <div className="mt-8 border-t border-border/60 pt-7">
                   <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-foreground">

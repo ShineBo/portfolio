@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Software projects by Shine Bo Bo, including file recovery, e-commerce, Docker services, academic research and contributions to shared repositories.",
+    "Explore Shine Bo Bo’s full-stack applications, backend services, academic research and contributions to team projects.",
 }
 
 const contributionProjects = projects.filter(
@@ -58,7 +58,7 @@ export default function ProjectsPage() {
         <ProjectsGrid projects={projects} />
         <details className="mt-8 text-sm leading-6 text-muted-foreground">
           <summary className="focus-ring w-fit cursor-pointer font-medium text-foreground">How I count projects</summary>
-          <p className="mt-3 max-w-3xl">I group related repositories, prototypes and container images under one project. The total includes the case studies and learning archive, with contributions counted once. I left out an empty repository and a fork without original work. I reviewed my GitHub and Docker Hub listings in December 2026.</p>
+          <p className="mt-3 max-w-3xl">I count each project once, including team contributions and smaller exercises. Related repositories, prototypes and container images stay together.</p>
         </details>
       </SectionContainer>
 

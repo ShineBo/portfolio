@@ -56,8 +56,8 @@ export function HeroSection() {
             Full-stack &amp; backend development
           </p>
           <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted-foreground lg:text-lg">
-            I’m a Computer Science graduate and third-year Digital Engineering student at PSU Phuket.
-            I build web applications and test what happens when people edit the same file or a service goes offline.
+            I’m a Computer Science graduate studying Digital Engineering at PSU Phuket.
+            I’m applying for Cooperative Education placements across Thailand.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="max-sm:h-11 max-sm:px-4 max-sm:text-sm">
@@ -81,7 +81,7 @@ export function HeroSection() {
             <Portrait />
           </div>
           <p className="mt-14 flex items-center justify-center gap-2 text-sm font-medium tracking-tight text-muted-foreground md:mt-[5.4rem]">
-            <MapPin aria-hidden="true" className="size-4 text-primary" /> Phuket, Thailand
+            <MapPin aria-hidden="true" className="size-4 text-primary" /> Based in Phuket, Thailand
           </p>
         </Reveal>
       </SectionContainer>

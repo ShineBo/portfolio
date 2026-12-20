@@ -66,7 +66,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Software Engineering Foundations",
     description:
-      "I turned file-sharing requirements into access rules, a service design and browser tests during the Software Engineering module at PSU Phuket.",
+      "I’ve practised defining requirements, comparing designs and testing whether an application meets users’ needs.",
     skills: [
       { name: "Software Engineering", evidence: "coursework-exposure" },
       { name: "Data Structures & Algorithms", evidence: "coursework-exposure" },
@@ -82,12 +82,12 @@ export const skillCategories: SkillCategory[] = [
       { label: "Flower Classifier", slug: "lap-flower-classifier" },
     ],
     evidenceNote:
-      "My Computer Science degree at the Myanmar Institute of Theology included a final project and a graded academic internship. I completed the PSU Software Engineering module in Year 3, Semester 1.",
+      "I studied software engineering during my Computer Science degree and continued at PSU Phuket through practical projects and coursework.",
   },
   {
     title: "Containers & Service Integration",
     description:
-      "I connected services with Docker Compose, called a study kit checker over gRPC and used RabbitMQ to deliver one reading to two subscribers.",
+      "In coursework and labs, I’ve run applications in containers and connected services through API calls and message queues.",
     skills: [
       { name: "Docker & Docker Compose", evidence: "repeated-project-use" },
       { name: "Docker Hub", evidence: "repeated-project-use" },
@@ -106,7 +106,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Testing & Recovery",
     description:
-      "I checked user journeys across browser and API boundaries, including conflicting file revisions, revoked links and an unavailable service.",
+      "I’ve written browser and API tests for web applications and practised checking that data and permissions survive a restore.",
     skills: [
       { name: "Playwright", evidence: "repeated-project-use" },
       { name: "Supertest", evidence: "project-exposure" },
@@ -118,7 +118,6 @@ export const skillCategories: SkillCategory[] = [
       { label: "Cloud Storage", slug: "cloud-storage" },
       { label: "Simple Shop", slug: "simple-shop" },
     ],
-    evidenceNote: "In one local restore drill, all eight sampled file revisions matched their original hashes and both revoked links still denied access.",
   },
   {
     title: "Web Interfaces",
@@ -291,7 +290,7 @@ export const skillCategories: SkillCategory[] = [
       { label: "Portfolio Builder", slug: "lap-portfolio-builder-platform" },
     ],
     evidenceNote:
-      "For this portfolio, I use an agentic coding workflow to support codebase analysis, planning, scoped implementation, debugging, and documentation. I review the changes and validate them with type checks, linting, production builds, and visual inspection before accepting the result.",
+      "I use coding agents to help plan, implement and debug changes. I review the code and check the result with automated tests and a visual walkthrough.",
   },
 ]
 
@@ -349,11 +348,11 @@ export const learningAreas: LearningArea[] = [
   },
   {
     title: "Testing, debugging & software quality",
-    focus: "Build on my Playwright and API tests by investigating failures, choosing the right level for each check and documenting reproducible defects.",
+    focus: "Choosing what to test, finding the cause of failures and documenting bugs so teammates can reproduce them.",
   },
   {
     title: "Delivery, deployment & observability",
-    focus: "Build on Docker Compose and GitHub Actions practice by improving release checks, monitoring and recovery in different environments.",
+    focus: "Learning how to release software, monitor it and restore service when something goes wrong.",
   },
   {
     title: "Responsible AI-assisted & agentic development",

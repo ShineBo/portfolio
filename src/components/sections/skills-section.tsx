@@ -9,14 +9,14 @@ const capabilities = [
   {
     number: "01",
     title: "Software engineering practice",
-    description: "I turned sharing requirements into a design and tested how file revisions, access rules and recovery work together.",
-    tools: "Requirements · Playwright · GitHub Actions",
+    description: "I start by clarifying what users need, sketch how the software should work and write tests to check those decisions.",
+    tools: "Requirements · Design · Testing",
     icon: Layers3,
   },
   {
     number: "02",
     title: "Full-stack development",
-    description: "I connected web interfaces, authentication and databases, then added a gRPC service to a store without making checkout depend on it.",
+    description: "I build responsive interfaces and connect them to APIs, authentication and databases in personal and team projects.",
     tools: "React · Next.js · Node.js · SQL · Docker",
     icon: Code2,
   },

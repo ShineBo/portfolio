@@ -32,6 +32,21 @@ __pycache__/
 /scripts/generate_resume.py
 /requirements.txt
 
+# Application materials and records are private unless explicitly published.
+*.docx
+*.pdf
+!/public/resume.pdf
+!/public/cv.pdf
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+.npmrc
+/.private/
+/.envrc
+/private/
+
 # misc
 .DS_Store
 *.pem

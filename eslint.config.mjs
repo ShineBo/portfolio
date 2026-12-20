@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local tooling and generated previews are not application code.
+    ".github/modernize/.runtime/**",
+    "tmp/**",
+    "output/**",
   ]),
 ]);
 

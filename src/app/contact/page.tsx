@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Shine Bo Bo about remote software and Digital Engineering internships now, or PSU’s required full-year internship in 2027. Expected graduation: 2028.",
+  description: "Contact Shine Bo Bo about software engineering co-op placements across Thailand for 2027. Year 4 starts in August, with an earlier start possible after Year 3 ends in May.",
 }
 
 const contactMethods = [
@@ -31,7 +31,7 @@ const contactMethods = [
   },
   {
     title: "Docker Hub",
-    description: "Find the images for Simple Shop, the reimbursement services lab and the FastAPI counter.",
+    description: "Explore container images from my software projects and coursework.",
     href: siteConfig.links.docker,
     label: "View public images",
     icon: Container,
@@ -50,8 +50,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Get in touch"
-        title="Let’s talk about an internship"
-        description="I’m based in Phuket, Thailand and looking for a remote software internship alongside my studies. I’m interested in full-stack, backend and related Digital Engineering work, including suitable junior roles and the full-year PSU placement in 2027."
+        title="Let’s talk about a co-op placement"
+        description="I’m looking for a software engineering internship anywhere in Thailand as part of PSU’s Cooperative Education program. I’m especially interested in full-stack and backend development, and I welcome related Digital Engineering opportunities."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild size="lg">
@@ -146,7 +146,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-xl font-bold tracking-tight">A helpful first message</h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-              Tell me what your team is building, the role you are considering, and which skills or project evidence matter most. Please include the location or remote arrangement, expected start date, duration, and weekly hours so we can discuss a good fit with my studies or PSU placement.
+              Tell me about your team, the role and the work location. It would also help to know your preferred start date, whether you host students for both semesters and whether an earlier start is possible.
             </p>
           </div>
         </Reveal>

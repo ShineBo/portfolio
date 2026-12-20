@@ -1,26 +1,26 @@
 // Keep recruitment timing here so the homepage, About, and Contact stay aligned.
 export const careerAvailability = {
-  status: "Seeking remote internships",
+  status: "Seeking a 2027 co-op in Thailand",
   introduction:
-    "My priority now is a remote internship alongside my studies. I am also planning ahead for PSU’s required full-year internship in Year 4.",
+    "I’m based in Phuket and applying now for a PSU Cooperative Education placement anywhere in Thailand.",
   opportunities:
-    "Software engineering, full-stack/backend, and adjacent Digital Engineering roles where I can contribute, learn from review, and grow with a team.",
+    "I’m interested in software engineering placements across Thailand, especially in full-stack and backend development. I’m also open to related Digital Engineering roles.",
   milestones: [
     {
-      id: "current",
-      timing: "Now",
-      title: "Remote internships",
-      shortDescription: "Alongside my studies",
+      id: "early",
+      timing: "May 2027",
+      title: "Possible early start",
+      shortDescription: "Once Year 3 ends, if possible",
       description:
-        "Seeking remote internships alongside my third-year studies. Start date, weekly hours, and duration can be discussed with the team.",
+        "I finish Year 3 in May. If your team can accommodate an early start, I’d like to join as soon as the semester ends.",
     },
     {
       id: "curriculum",
-      timing: "2027",
-      title: "PSU internship",
-      shortDescription: "Full year after Year 3",
+      timing: "August 2027",
+      title: "Cooperative Education",
+      shortDescription: "Year 4, Semesters 1 and 2",
       description:
-        "PSU requires a full year of internship experience in Year 4. I expect to finish Year 3 around May 2027 and start the placement afterward, subject to PSU confirmation.",
+        "Year 4 begins in August. My study plan includes Cooperative Education 1 in Semester 1 and Cooperative Education 2 in Semester 2.",
     },
     {
       id: "graduation",
@@ -28,7 +28,7 @@ export const careerAvailability = {
       title: "Expected graduation",
       shortDescription: "B.Eng. · Digital Engineering",
       description:
-        "Expected to graduate in Digital Engineering from Prince of Songkla University, Phuket Campus, in 2028.",
+        "I expect to complete my Digital Engineering degree at Prince of Songkla University, Phuket Campus.",
     },
   ],
 } as const

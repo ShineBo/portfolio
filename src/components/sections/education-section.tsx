@@ -13,7 +13,7 @@ export function EducationSection() {
       <SectionHeading
         eyebrow="Education"
         title="My academic path"
-        description="I completed the Software Engineering module in Year 3, Semester 1 at PSU Phuket. My studies also cover networks, security, hardware and connected systems."
+        description="I studied Computer Science in a liberal arts program in Myanmar. At PSU Phuket, I’m building on that foundation through software engineering and hands-on work with connected systems."
       />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">

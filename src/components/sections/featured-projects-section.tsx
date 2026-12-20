@@ -19,7 +19,7 @@ export function FeaturedProjectsSection() {
         <SectionHeading
           eyebrow="Project portfolio"
           title="Selected projects"
-          description="My latest software engineering coursework and two team projects."
+          description="A selection of web applications and backend services I’ve built on my own and with teammates."
         />
 
         <Button asChild variant="outline" className="self-start sm:self-auto">

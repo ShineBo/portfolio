@@ -22,7 +22,6 @@ export type Education = {
     label: string
     url: string
   }
-  project?: { slug: string; label: string }
   distinction?: {
     title: string
     detail: string
@@ -116,36 +115,26 @@ export const education: Education[] = [
     school: "Prince of Songkla University, Phuket Campus",
     faculty: "College of Computing",
     location: "Phuket, Thailand",
-    status: "Year 3 · Semester 1 completed",
+    status: "Year 3",
     period: "2024 – Present",
-    completionNote: "Expected graduation 2028 · Full-year curriculum internship in Year 4 after Year 3 ends around May 2027",
+    completionNote: "Cooperative Education in both semesters of Year 4, beginning August 2027 · Expected graduation in 2028",
     gpa: "4.00/4.00",
     gpaPeriod: "2024 & 2025",
     description:
-      "I completed the Software Engineering module in the first semester of Year 3. For my final project, I took a file-sharing system from requirements and interface design through implementation and recovery testing. The 120-credit degree also covers automation, connected systems and cybersecurity.",
+      "I chose the Software Engineering track within this 120-credit program. Alongside software development, I study how networks, hardware and security affect the systems we build.",
     highlights: [
-      "Modelled access rules, designed service boundaries and verified how the system handles conflicting edits",
-      "Project-based study across software, networks, security, computer architecture, electronics, and IoT",
+      "Software requirements, architecture, development and testing",
+      "Practical work with electronics, automation and connected devices",
       "International collaboration, English-language presentations, and student leadership",
     ],
-    courseworkLabel: "Relevant study and project areas",
+    courseworkLabel: "Selected coursework",
     courseworkGroups: [
       {
-        title: "Year 3, Semester 1 · Software Engineering module completed",
-        items: ["Software Requirements and Modeling", "Software Architecture and Design", "Software Verification and Validation"],
-      },
-      {
-        title: "Year 3, Semester 1 · Other courses completed",
-        items: ["Project Management", "Seminar", "Art Creation Using Touch Typing", "Living in a Diverse Society", "English 4 Skills"],
-      },
-      {
-        title: "Software & product",
+        title: "Programming & design",
         items: [
           "Computer Programming",
           "Website Design and Development",
           "Design Thinking and UI/UX",
-          "Software Engineering",
-          "Project Management and Quality Assurance",
         ],
       },
       {
@@ -165,12 +154,23 @@ export const education: Education[] = [
           "Cryptography Fundamentals",
         ],
       },
+      {
+        title: "Software Engineering · Completed in Year 3, Semester 1",
+        items: ["Software Requirements and Modeling", "Software Architecture and Design", "Software Verification and Validation"],
+      },
+      {
+        title: "Project management & communication",
+        items: ["Project Management and Quality Assurance", "Seminar", "English 4 Skills"],
+      },
+      {
+        title: "Arts & society",
+        items: ["Art Creation Using Touch Typing", "Living in a Diverse Society"],
+      },
     ],
     source: {
       label: "Current Digital Engineering curriculum",
       url: "https://www.computing.psu.ac.th/en/b-eng-digital-engineer-international-program/",
     },
-    project: { slug: "cloud-storage", label: "Explore my Software Engineering final project" },
     distinction: {
       title: "Outstanding Academic Performance Awards",
       detail: "Academic years 2024 and 2025 · GPA 4.00/4.00 in both years",

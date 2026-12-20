@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowUpRight, ChevronDown, FileText, Files, Menu, X } from "lucide-react"
@@ -50,9 +51,14 @@ export function Navbar() {
       </a>
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label={`${siteConfig.name} — home`} onClick={() => setMenuOpen(false)} className="focus-ring group flex shrink-0 items-center gap-3 rounded-full">
-          <span className="grid size-9 place-items-center rounded-xl bg-primary text-[.85rem] font-bold tracking-[-.055em] text-primary-foreground transition-transform duration-300 group-hover:rotate-6">
-            SB
-          </span>
+          <Image
+            src="/icon.svg"
+            width={36}
+            height={36}
+            alt=""
+            unoptimized
+            className="transition-transform duration-300 group-hover:rotate-6"
+          />
           <span className="hidden text-base font-semibold tracking-[-0.04em] min-[400px]:block">
             {siteConfig.name}
           </span>
