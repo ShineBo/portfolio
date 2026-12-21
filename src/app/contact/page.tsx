@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Shine Bo Bo about software engineering co-op placements across Thailand for 2027. Year 4 starts in August, with an earlier start possible after Year 3 ends in May.",
+  description: "Contact Shine Bo Bo about software engineering internships anywhere in Thailand. Earliest start: June 2027. Year 4 at PSU starts in August 2027.",
 }
 
 const contactMethods = [
@@ -50,8 +50,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Get in touch"
-        title="Let’s talk about a co-op placement"
-        description="I’m looking for a software engineering internship anywhere in Thailand as part of PSU’s Cooperative Education program. I’m especially interested in full-stack and backend development, and I welcome related Digital Engineering opportunities."
+        title="Let’s talk about an internship"
+        description="I’m looking for a software engineering internship anywhere in Thailand. I’m especially interested in full-stack and backend development, and I’m open to related Digital Engineering roles."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild size="lg">
@@ -146,7 +146,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-xl font-bold tracking-tight">A helpful first message</h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-              Tell me about your team, the role and the work location. It would also help to know your preferred start date, whether you host students for both semesters and whether an earlier start is possible.
+              Tell me about your team, the role and the work location. It would also help to know your preferred start date and whether you can host an intern for both semesters.
             </p>
           </div>
         </Reveal>

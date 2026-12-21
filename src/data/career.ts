@@ -1,26 +1,26 @@
 // Keep recruitment timing here so the homepage, About, and Contact stay aligned.
 export const careerAvailability = {
-  status: "Seeking a 2027 co-op in Thailand",
+  status: "Seeking a 2027 internship",
   introduction:
-    "I’m based in Phuket and applying now for a PSU Cooperative Education placement anywhere in Thailand.",
+    "I’m based in Phuket and applying for internships anywhere in Thailand.",
   opportunities:
-    "I’m interested in software engineering placements across Thailand, especially in full-stack and backend development. I’m also open to related Digital Engineering roles.",
+    "I’m interested in software engineering internships across Thailand, especially in full-stack and backend development. I’m also open to related Digital Engineering roles.",
   milestones: [
     {
       id: "early",
-      timing: "May 2027",
-      title: "Possible early start",
-      shortDescription: "Once Year 3 ends, if possible",
+      timing: "June 2027",
+      title: "Earliest internship start",
+      shortDescription: "After I finish Year 3",
       description:
-        "I finish Year 3 in May. If your team can accommodate an early start, I’d like to join as soon as the semester ends.",
+        "I can start as early as June, after I finish my third year at PSU Phuket.",
     },
     {
       id: "curriculum",
       timing: "August 2027",
-      title: "Cooperative Education",
-      shortDescription: "Year 4, Semesters 1 and 2",
+      title: "Year 4 begins",
+      shortDescription: "Cooperative Education in both semesters",
       description:
-        "Year 4 begins in August. My study plan includes Cooperative Education 1 in Semester 1 and Cooperative Education 2 in Semester 2.",
+        "My internship would cover both semesters of Year 4 under PSU’s Cooperative Education program.",
     },
     {
       id: "graduation",

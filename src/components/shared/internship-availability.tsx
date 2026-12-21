@@ -25,7 +25,7 @@ export function InternshipAvailability({
   return (
     <section
       id={id}
-      aria-label="Cooperative Education availability and study timeline"
+      aria-label="Internship availability and study timeline"
       className={cn(
         "scroll-mt-28",
         !compact && "rounded-3xl border border-border/70 bg-secondary/35 p-6 sm:p-8",
@@ -51,7 +51,7 @@ export function InternshipAvailability({
                 "min-w-0",
                 compact ? "border-l-2 pl-4" : "rounded-2xl border bg-background/70 p-5",
                 inverse ? "border-background/20" : "border-border/70",
-                milestone.id === "curriculum" && (inverse ? "border-background/55" : "border-primary/35"),
+                milestone.id === "early" && (inverse ? "border-background/55" : "border-primary/35"),
               )}
             >
               <dt className={cn("flex items-center gap-2 text-xs font-bold", inverse ? "text-background/80" : "text-primary")}>

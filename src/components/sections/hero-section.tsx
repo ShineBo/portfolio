@@ -57,7 +57,7 @@ export function HeroSection() {
           </p>
           <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted-foreground lg:text-lg">
             I’m a Computer Science graduate studying Digital Engineering at PSU Phuket.
-            I’m applying for Cooperative Education placements across Thailand.
+            I’m looking for a software engineering internship anywhere in Thailand and can start as early as June 2027.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="max-sm:h-11 max-sm:px-4 max-sm:text-sm">
