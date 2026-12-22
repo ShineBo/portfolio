@@ -34,9 +34,18 @@ export function EducationSection() {
                   {[item.program, item.faculty].filter(Boolean).join(" · ")}
                 </p>
               ) : null}
-              <div className="relative mt-7 flex flex-wrap gap-5 border-t border-border/60 pt-5 text-sm">
-                <span><strong className="font-semibold">{item.period}</strong></span>
-                {item.gpa ? <span className="text-muted-foreground">GPA {item.gpaPeriod} <strong className="text-foreground">{item.gpa}</strong></span> : null}
+              <div className="relative mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-border/60 pt-5 text-sm">
+                <strong className="font-semibold">{item.period}</strong>
+                {item.gpa ? (
+                  <span className="text-muted-foreground">
+                    {item.progress ? "Cumulative GPA" : "GPA"} <strong className="text-foreground">{item.gpa}</strong>
+                  </span>
+                ) : null}
+                {item.progress ? (
+                  <span className="w-full text-xs text-muted-foreground">
+                    {item.progress.credits} credits completed through {item.progress.latest.period}
+                  </span>
+                ) : null}
               </div>
               {item.distinction ? (
                 <p className="relative mt-5 inline-flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-300">

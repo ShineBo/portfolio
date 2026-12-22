@@ -66,12 +66,13 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Software Engineering Foundations",
     description:
-      "I’ve practised defining requirements, comparing designs and testing whether an application meets users’ needs.",
+      "I start with what a user needs, compare possible designs and decide how to test whether the software meets those requirements.",
     skills: [
       { name: "Software Engineering", evidence: "coursework-exposure" },
       { name: "Data Structures & Algorithms", evidence: "coursework-exposure" },
       { name: "System Analysis & Design", evidence: "coursework-exposure" },
       { name: "ICT Project Management", evidence: "coursework-exposure" },
+      { name: "Quality Assurance", evidence: "coursework-exposure" },
       { name: "Requirements & Modeling", evidence: "coursework-exposure" },
       { name: "Architecture & Design", evidence: "coursework-exposure" },
       { name: "Verification & Validation", evidence: "coursework-exposure" },
@@ -82,7 +83,7 @@ export const skillCategories: SkillCategory[] = [
       { label: "Flower Classifier", slug: "lap-flower-classifier" },
     ],
     evidenceNote:
-      "I studied software engineering during my Computer Science degree and continued at PSU Phuket through practical projects and coursework.",
+      "I first studied software engineering in my Computer Science degree. At PSU Phuket, I combined requirements, design and testing with coursework in project management and quality assurance.",
   },
   {
     title: "Containers & Service Integration",
@@ -196,6 +197,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "Keras", evidence: "project-exposure" },
       { name: "Streamlit", evidence: "project-exposure" },
       { name: "Model Training & Evaluation", evidence: "project-exposure" },
+      { name: "Statistics & Probability", evidence: "coursework-exposure" },
+      { name: "Linear Algebra", evidence: "coursework-exposure" },
     ],
     projectExamples: [
       { label: "Flower Classifier", slug: "lap-flower-classifier" },
@@ -303,12 +306,12 @@ export const softSkills: SoftSkill[] = [
   {
     title: "Cross-cultural collaboration",
     evidence:
-      "Practised through AUS 2026, the Tokyo design workshop, and two data-visualization exchanges. The NUS credential includes cultural competence and sensitivity, team dynamics, and relationship building.",
+      "In Living in a Diverse Society, I studied how different backgrounds shape people’s perspectives. I’ve practised listening to those perspectives in teams at AUS 2026, the Tokyo design workshop and two data visualization exchanges.",
   },
   {
     title: "Communication & public speaking",
     evidence:
-      "I serve on the Media & Communication Department committee of the AUS Fellows Society. I’ve also practised speaking through seminar presentations, the Youth & Mental Health podcast, customer conversations and event support. The AUS credential includes effective communication.",
+      "Seminar presentations and English coursework gave me practice explaining ideas in writing and responding to questions in English. I also serve on the AUS Fellows Society’s Media & Communication committee and spoke on the Youth & Mental Health podcast.",
   },
   {
     title: "Practical problem-solving & customer awareness",
@@ -333,7 +336,7 @@ export const softSkills: SoftSkill[] = [
   {
     title: "Social awareness & ethical perspective",
     evidence:
-      "Shaped by ethics, human rights, counselling, personality, wellbeing, and environmental/community coursework; One Billion Rising creative advocacy; and global-citizenship learning at AUS 2026.",
+      "Computer ethics and sustainability at PSU built on my earlier study of human rights, counselling and wellbeing. I’ve also explored creative ways to communicate through Art Creation Using Touch Typing and video editing for One Billion Rising.",
   },
 ]
 

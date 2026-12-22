@@ -3,6 +3,18 @@ export type AcademicGroup = {
   items: string[]
 }
 
+export const psuProgress = {
+  cumulativeGpa: "4.00/4.00",
+  credits: 91,
+  semesters: 5,
+  latest: {
+    period: "Year 3, Semester 1",
+    term: "1/2569",
+    gpa: "4.00/4.00",
+    credits: 21,
+  },
+}
+
 export type Education = {
   degree: string
   school: string
@@ -13,7 +25,7 @@ export type Education = {
   period: string
   completionNote?: string
   gpa?: string
-  gpaPeriod?: string
+  progress?: typeof psuProgress
   description: string
   highlights: string[]
   courseworkLabel: string
@@ -118,17 +130,21 @@ export const education: Education[] = [
     status: "Year 3",
     period: "2024 – Present",
     completionNote: "Cooperative Education in both semesters of Year 4, beginning August 2027 · Expected graduation in 2028",
-    gpa: "4.00/4.00",
-    gpaPeriod: "2024 & 2025",
+    gpa: psuProgress.cumulativeGpa,
+    progress: psuProgress,
     description:
       "I chose the Software Engineering track within this 120-credit program. Alongside software development, I study how networks, hardware and security affect the systems we build.",
     highlights: [
-      "Software requirements, architecture, development and testing",
+      "Turning software requirements into designs and tests, with coursework in project planning and quality assurance",
       "Practical work with electronics, automation and connected devices",
-      "International collaboration, English-language presentations, and student leadership",
+      "Presenting technical ideas in English and working with people from different cultural backgrounds",
     ],
-    courseworkLabel: "Selected coursework",
+    courseworkLabel: "Selected coursework completed",
     courseworkGroups: [
+      {
+        title: "Software engineering",
+        items: ["Software Requirements and Modeling", "Software Architecture and Design", "Software Verification and Validation", "Project Management and Quality Assurance"],
+      },
       {
         title: "Programming & design",
         items: [
@@ -155,16 +171,12 @@ export const education: Education[] = [
         ],
       },
       {
-        title: "Software Engineering · Completed in Year 3, Semester 1",
-        items: ["Software Requirements and Modeling", "Software Architecture and Design", "Software Verification and Validation"],
-      },
-      {
-        title: "Project management & communication",
-        items: ["Project Management and Quality Assurance", "Seminar", "English 4 Skills"],
+        title: "Communication & presentations",
+        items: ["Seminar", "English for Intermediate Listening and Speaking", "English for Intermediate Reading and Writing"],
       },
       {
         title: "Arts & society",
-        items: ["Art Creation Using Touch Typing", "Living in a Diverse Society"],
+        items: ["Art Creation Using Touch Typing", "Living in a Diverse Society", "Computer Ethics and Laws", "Sustainable Future"],
       },
     ],
     source: {

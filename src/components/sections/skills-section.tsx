@@ -9,8 +9,8 @@ const capabilities = [
   {
     number: "01",
     title: "Software engineering practice",
-    description: "I start by clarifying what users need, sketch how the software should work and write tests to check those decisions.",
-    tools: "Requirements · Design · Testing",
+    description: "I clarify what users need, break the work into tasks and write tests to check that the software behaves as expected.",
+    tools: "Requirements · Design · Project planning · Quality assurance",
     icon: Layers3,
   },
   {

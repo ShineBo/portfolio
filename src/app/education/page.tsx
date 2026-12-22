@@ -50,12 +50,26 @@ export default function EducationPage() {
                     </div>
                   </div>
                   {item.gpa ? (
-                    <div className="w-fit rounded-2xl border border-primary/15 bg-primary/8 px-5 py-3 text-center">
-                      <p className="font-mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">GPA {item.gpaPeriod}</p>
-                      <p className="mt-1 text-xl font-bold">{item.gpa}</p>
+                    <div className="w-fit shrink-0 rounded-2xl border border-primary/15 bg-primary/8 px-5 py-3 text-center">
+                      <p className="font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
+                        {item.progress ? "Cumulative GPA" : "GPA"}
+                      </p>
+                      <p className="mt-1 text-xl font-bold tabular-nums">{item.gpa}</p>
+                      {item.progress ? (
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {item.progress.credits} credits · {item.progress.semesters} semesters
+                        </p>
+                      ) : null}
                     </div>
                   ) : null}
                 </div>
+
+                {item.progress ? (
+                  <p className="mt-5 text-sm leading-6 text-muted-foreground">
+                    <strong className="font-semibold text-foreground">{item.progress.latest.period} ({item.progress.latest.term})</strong>
+                    {" · "}Semester GPA {item.progress.latest.gpa} across {item.progress.latest.credits} credits
+                  </p>
+                ) : null}
 
                 {item.completionNote ? (
                   <p className="mt-5 max-w-3xl text-sm font-medium leading-6 text-foreground/85">{item.completionNote}</p>

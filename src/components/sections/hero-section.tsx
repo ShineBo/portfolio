@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/reveal"
 import { SectionContainer } from "@/components/shared/section-container"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
+import { psuProgress } from "@/data/education"
 
 const profiles = [
   { label: "GitHub", href: siteConfig.links.github, icon: Code2 },
@@ -56,7 +57,10 @@ export function HeroSection() {
             Full-stack &amp; backend development
           </p>
           <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted-foreground lg:text-lg">
-            I’m a Computer Science graduate studying Digital Engineering at PSU Phuket.
+            I’m a Computer Science graduate studying Digital Engineering at PSU Phuket with a{" "}
+            <Link href="/education" className="focus-ring rounded-sm font-medium text-foreground underline decoration-primary/35 underline-offset-4 hover:decoration-primary">
+              cumulative GPA of <span className="whitespace-nowrap">{psuProgress.cumulativeGpa}</span>
+            </Link>.{" "}
             I’m looking for a software engineering internship anywhere in Thailand and can start as early as June 2027.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
